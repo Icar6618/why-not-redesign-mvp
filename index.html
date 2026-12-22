@@ -705,6 +705,24 @@
     .news-body h3 { font-size: 17px; font-weight: 800; margin-bottom: 8px; line-height: 1.3; }
     .news-body p { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
     .news-date { font-size: 11px; color: var(--accent-bright); font-weight: 700; margin-bottom: 6px; display: block; }
+    .tracks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 12px; }
+    .track-card { border-radius: 22px; padding: 16px 18px; display: flex; align-items: center; gap: 14px; transition: transform .2s, box-shadow .2s; }
+    .track-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(89,41,167,0.32); }
+    .t-play {
+      width: 46px; height: 46px; border-radius: 50%; border: none;
+      background: linear-gradient(135deg, #5929A7, #3B1577); color: #fff; font-size: 17px;
+      cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 20px rgba(89,41,167,0.45); transition: transform .15s, background .15s;
+    }
+    .t-play.playing { background: #1db954; color: #09090b; }
+    .t-play:hover { transform: scale(1.06); }
+    .t-meta { flex: 1; min-width: 0; }
+    .t-artist { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent-bright); }
+    .t-title { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 2px 0 6px; }
+    .t-bar { height: 4px; background: rgba(255,255,255,0.14); border-radius: 99px; overflow: hidden; }
+    .t-prog { height: 100%; width: 28%; background: linear-gradient(90deg, #5929A7, #c4b5fd); border-radius: 99px; transition: width .35s; }
+    .t-play.playing ~ .t-meta .t-prog { width: 72%; background: linear-gradient(90deg, #1db954, #86efac); }
+    @media (max-width: 1024px) { .tracks-grid { grid-template-columns: 1fr; } }
 
     .partner-cta { margin-top: 32px; border-radius: 28px; padding: 28px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .partner-cta h2 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
@@ -1298,11 +1316,14 @@
 
     <!-- Preserved Existing Section: Новини тижня (Larger cards with cover images) -->
     <div class="sec-head" id="news">
-      <h2>Новини тижня</h2>
-      <span class="sec-sub">Анонси дропів та концертів</span>
+      <div>
+        <h2>Новини тижня</h2>
+        <span class="sec-sub">Анонси дропів та концертів</span>
+      </div>
+      <a href="news.html" class="icon-btn" style="border-radius:999px;padding:0 16px;font-size:13px;text-decoration:none;">Переглянути усі новини →</a>
     </div>
     <section class="news-grid">
-      <article class="news-card glass">
+      <article class="news-card glass" onclick="openNews(0)">
         <img class="news-cover" src="assets/muzika_desktop.jpg" alt="Білий дроп Страхи" />
         <div class="news-body">
           <span class="news-date">20.12.2026</span>
@@ -1310,7 +1331,7 @@
           <p>Худі та фірмова футболка «Страхи» тепер доступні одразу у двох кольорах — чорному та білому зі знижкою -15%.</p>
         </div>
       </article>
-      <article class="news-card glass">
+      <article class="news-card glass" onclick="openNews(1)">
         <img class="news-cover" src="assets/hoodie_white.jpg" alt="Оновлення цін" />
         <div class="news-body">
           <span class="news-date">18.12.2026</span>
@@ -1318,7 +1339,7 @@
           <p>Святкові знижки -15% на лімітований мерч, футболки, чашки та постери А3.</p>
         </div>
       </article>
-      <article class="news-card glass">
+      <article class="news-card glass" onclick="openNews(2)">
         <img class="news-cover" src="assets/barvy.webp" alt="Партнерська програма" />
         <div class="news-body">
           <span class="news-date">12.12.2026</span>
@@ -1326,6 +1347,43 @@
           <p>Запускай свій мерч без вкладень у виробництво — прогресивна шкала до 70% прибутку.</p>
         </div>
       </article>
+    </section>
+
+    <!-- Tracks of the Week -->
+    <div class="sec-head" id="tracks">
+      <div>
+        <h2>Треки тижня</h2>
+        <span class="sec-sub">Слухай релізи наших музикантів прямо на сайті</span>
+      </div>
+    </div>
+    <section class="tracks-grid">
+      <div class="track-card glass">
+        <button class="t-play" onclick="toggleWeekTrack(this)" aria-label="Слухати">▶</button>
+        <div class="t-meta">
+          <div class="t-artist">Страхи</div>
+          <div class="t-title">Барви розуму (Live)</div>
+          <div class="t-bar"><div class="t-prog"></div></div>
+        </div>
+        <button class="icon-btn" style="height:34px;padding:0 11px;font-size:12px;" onclick="selectCollection('Страхи')">Мерч →</button>
+      </div>
+      <div class="track-card glass">
+        <button class="t-play" onclick="toggleWeekTrack(this)" aria-label="Слухати">▶</button>
+        <div class="t-meta">
+          <div class="t-artist">Морська хвороба</div>
+          <div class="t-title">Нова хвиля</div>
+          <div class="t-bar"><div class="t-prog"></div></div>
+        </div>
+        <button class="icon-btn" style="height:34px;padding:0 11px;font-size:12px;" onclick="selectCollection('Морська хвороба')">Мерч →</button>
+      </div>
+      <div class="track-card glass">
+        <button class="t-play" onclick="toggleWeekTrack(this)" aria-label="Слухати">▶</button>
+        <div class="t-meta">
+          <div class="t-artist">ENNDYOFF</div>
+          <div class="t-title">Dark Edition</div>
+          <div class="t-bar"><div class="t-prog"></div></div>
+        </div>
+        <button class="icon-btn" style="height:34px;padding:0 11px;font-size:12px;" onclick="selectCollection('ENNDYOFF')">Мерч →</button>
+      </div>
     </section>
 
     <!-- Partner CTA -->
@@ -1361,6 +1419,14 @@
     <button class="reg-nudge-cta" onclick="claimGiftSticker()">Зареєструватись і забрати стікерпак</button>
   </div>
   <button class="scroll-top-btn" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Повернутись нагору" aria-label="Повернутись нагору"><span style="display:inline-block;transform:rotate(90deg);font-size:24px;line-height:1;">‹</span></button>
+  <div class="auth-modal" id="newsModal" role="dialog" aria-modal="true" aria-label="Новина" style="width:580px;padding:24px;">
+    <button class="reg-nudge-close" onclick="closeAll()" aria-label="Закрити">✕</button>
+    <img id="nImg" src="" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin-bottom:14px;" />
+    <span id="nDate" class="news-date"></span>
+    <h3 id="nTitle" style="font-size:21px;font-weight:900;margin-bottom:10px;line-height:1.25;"></h3>
+    <p id="nBody" style="font-size:14px;color:rgba(255,255,255,0.82);line-height:1.6;margin-bottom:18px;"></p>
+    <button class="auth-submit" id="nCta" onclick="closeAll();">Перейти до мерчу →</button>
+  </div>
   <div class="auth-modal" id="authModal" role="dialog" aria-modal="true" aria-label="Увійти">
     <button class="reg-nudge-close" onclick="closeAll()" aria-label="Закрити">✕</button>
     <img src="assets/logo.png" alt="Why Not?" class="auth-logo" />
@@ -1738,11 +1804,35 @@
       document.documentElement.style.overflow = 'hidden';
       document.body.style.overflow = 'hidden';
     };
+    const newsItems = [
+      { img: 'assets/muzika_desktop.jpg', date: '20.12.2026', title: 'Білий дроп гурту «Страхи» вже на сайті', body: 'Худі та фірмова футболка «Страхи» тепер доступні одразу у двох кольорах — чорному та білому зі знижкою -15%. Усі речі друкуються індивідуально під замовлення на щільній 100% бавовні.', creator: 'Страхи' },
+      { img: 'assets/hoodie_white.jpg', date: '18.12.2026', title: 'Оновлення цін для Тетяни Жили та Морської Хвороби', body: 'Святкові знижки -15% на лімітований мерч, футболки, чашки «Хворобчик» та постери А3. Переходьте в каталог, щоб обрати свій розмір та колір.', creator: 'Тетяна Жила' },
+      { img: 'assets/barvy.webp', date: '12.12.2026', title: 'Партнерська програма для нових гуртів', body: 'Стань партнером Why Not? без жодних вкладень на старті: безкоштовна базова сторінка, 1 дизайн, до 10 товарів трьох видів та прогресивна шкала до 70% прибутку.', creator: null }
+    ];
+    window.showToast = (msg) => {
+      const toast = document.getElementById('artistToast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(artistToastTimer);
+      artistToastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+    };
+    window.openNews = (idx) => {
+      const n = newsItems[idx];
+      if (!n) return;
+      showToast(`Вас перекидає на сторінку детального перегляду новини: «${n.title}» →`);
+    };
+    window.toggleWeekTrack = (btn) => {
+      const wasPlaying = btn.classList.contains('playing');
+      document.querySelectorAll('.t-play').forEach(b => { b.classList.remove('playing'); b.textContent = '▶'; });
+      if (!wasPlaying) { btn.classList.add('playing'); btn.textContent = '❚❚'; }
+    };
     window.closeAll = () => {
       document.getElementById('backdrop').classList.remove('open');
       document.getElementById('productModal').classList.remove('open');
       document.getElementById('cartDrawer').classList.remove('open');
       document.getElementById('authModal').classList.remove('open');
+      document.getElementById('newsModal').classList.remove('open');
       document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
     };
