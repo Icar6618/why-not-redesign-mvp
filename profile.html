@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мій профіль — Why Not?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #080112; --accent: #5929A7; --accent-bright: #7B4FC9; --text: #fff; --muted: rgba(255,255,255,0.65); }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+      background: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(89, 41, 167, 0.28), transparent 60%), #080112;
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .container { max-width: 1060px; margin: 0 auto; padding: 24px 24px 72px; }
+    .glass {
+      background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.025) 55%, rgba(255,255,255,0.05) 100%);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 18px 44px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; }
+    .icon-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 42px; padding: 0 16px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18); background: rgba(8,1,18,0.56);
+      color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer;
+      transition: background .18s;
+    }
+    .icon-btn:hover { background: rgba(89,41,167,0.75); }
+    .btn-logout { border-color: rgba(239,68,68,0.35); color: #fca5a5; }
+    .btn-logout:hover { background: rgba(220,38,38,0.3); color: #fff; }
+
+    .profile-hero {
+      border-radius: 28px; padding: 26px; display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; flex-wrap: wrap; margin-bottom: 24px;
+    }
+    .ph-left { display: flex; align-items: center; gap: 18px; }
+    .ph-avatar {
+      width: 78px; height: 78px; border-radius: 50%; object-fit: cover;
+      border: 2.5px solid #7B4FC9; box-shadow: 0 0 24px rgba(89,41,167,0.5);
+    }
+    .ph-name { font-size: 24px; font-weight: 900; letter-spacing: -0.02em; }
+    .ph-email { font-size: 13.5px; color: var(--muted); margin-top: 3px; }
+    .ph-badge {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 8px;
+      padding: 4px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      background: rgba(34,197,94,0.16); border: 1px solid rgba(34,197,94,0.4); color: #86efac;
+    }
+    .ph-stats { display: flex; gap: 12px; flex-wrap: wrap; }
+    .stat-box {
+      min-width: 116px; padding: 14px 16px; border-radius: 18px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); text-align: center;
+    }
+    .stat-val { font-size: 20px; font-weight: 900; color: #fff; }
+    .stat-lbl { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .tab-btn {
+      height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.8); font-size: 13.5px; font-weight: 700;
+      cursor: pointer; transition: all .18s;
+    }
+    .tab-btn.active { background: linear-gradient(135deg, #5929A7, #3B1577); border-color: #7B4FC9; color: #fff; }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .order-card { border-radius: 24px; padding: 20px; margin-bottom: 16px; }
+    .ord-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .ord-id { font-size: 14px; font-weight: 800; }
+    .ord-status { padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .st-print { background: rgba(249,115,22,0.18); border: 1px solid rgba(249,115,22,0.45); color: #fdba74; }
+    .st-done { background: rgba(34,197,94,0.16); border: 1px solid rgba(34,197,94,0.42); color: #86efac; }
+    .ord-body { display: flex; align-items: center; gap: 16px; }
+    .ord-body img { width: 64px; height: 82px; object-fit: cover; border-radius: 14px; background: #fff; }
+    .ord-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+    .step { padding: 8px 10px; border-radius: 12px; font-size: 11.5px; font-weight: 700; text-align: center; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); color: var(--muted); }
+    .step.done { background: rgba(89,41,167,0.28); border-color: rgba(123,79,201,0.55); color: #fff; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    .field input {
+      width: 100%; height: 44px; padding: 0 14px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.05);
+      color: #fff; font-size: 14px; outline: none;
+    }
+    .field input:focus { border-color: #7B4FC9; }
+    .btn-save {
+      margin-top: 18px; padding: 13px 26px; border-radius: 999px; border: none;
+      background: linear-gradient(135deg, #5929A7, #3B1577); color: #fff;
+      font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    @media (max-width: 720px) { .ord-steps, .form-grid { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="top-bar">
+      <a href="index.html" class="icon-btn"><span style="font-size:20px;line-height:1;margin-top:-2px;">‹</span> Назад до каталогу</a>
+      <button class="icon-btn btn-logout" onclick="logout()">Вийти з акаунта</button>
+    </div>
+
+    <section class="profile-hero glass">
+      <div class="ph-left">
+        <img src="assets/logo.png" alt="Аватар" class="ph-avatar" />
+        <div>
+          <div class="ph-name" id="uName">Вітя</div>
+          <div class="ph-email" id="uEmail">official@why-not.com.ua</div>
+          <span class="ph-badge">✓ Подарунковий стікерпак доступний у кошику</span>
+        </div>
+      </div>
+      <div class="ph-stats">
+        <div class="stat-box"><div class="stat-val">2</div><div class="stat-lbl">Замовлення</div></div>
+        <div class="stat-box" style="cursor:pointer;" onclick="location.href='favorites.html'"><div class="stat-val" id="uFavs">0</div><div class="stat-lbl">В обраному</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:#c4b5fd;">WHYNOT10</div><div class="stat-lbl">Твій промокод</div></div>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('orders', this)">📦 Мої замовлення</button>
+      <button class="tab-btn" onclick="location.href='favorites.html'">♡ Обране</button>
+      <button class="tab-btn" onclick="switchTab('settings', this)">⚙ Дані доставки</button>
+      <button class="tab-btn" onclick="switchTab('creator', this)">🎸 Кабінет творця</button>
+    </div>
+
+    <section class="panel active" id="tab-orders">
+      <article class="order-card glass">
+        <div class="ord-top">
+          <div class="ord-id">Замовлення #WN-2048 · від 20.12.2026</div>
+          <span class="ord-status st-print">⏳ У друці (Передзамовлення)</span>
+        </div>
+        <div class="ord-body">
+          <img src="assets/hoodie_black.webp" alt="Худі Страхи" />
+          <div>
+            <div style="font-weight:800;font-size:16px;">Худі «Страхи»</div>
+            <div style="font-size:13px;color:var(--muted);margin:3px 0;">Чорний · Розмір L · 1 шт.</div>
+            <div style="font-weight:800;color:#c4b5fd;">1530 грн</div>
+          </div>
+        </div>
+        <div class="ord-steps">
+          <div class="step done">1. Оформлено ✓</div>
+          <div class="step done">2. У друці ✓</div>
+          <div class="step">3. Пакування</div>
+          <div class="step">4. Нова Пошта</div>
+        </div>
+      </article>
+
+      <article class="order-card glass">
+        <div class="ord-top">
+          <div class="ord-id">Замовлення #WN-1982 · від 04.12.2026</div>
+          <span class="ord-status st-done">✓ Доставлено</span>
+        </div>
+        <div class="ord-body">
+          <img src="assets/tshirt_white.jpg" alt="Футболка Тетяна Жила" />
+          <div>
+            <div style="font-weight:800;font-size:16px;">Футболка «Тетяна Жила»</div>
+            <div style="font-size:13px;color:var(--muted);margin:3px 0;">Білий · Розмір M · 1 шт.</div>
+            <div style="font-weight:800;color:#c4b5fd;">595 грн</div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel" id="tab-settings">
+      <div class="order-card glass">
+        <h3 style="font-size:18px;font-weight:800;margin-bottom:16px;">Особисті дані та Нова Пошта</h3>
+        <div class="form-grid">
+          <div class="field"><label>Ім’я та прізвище</label><input id="setName" value="Вітя" /></div>
+          <div class="field"><label>Електронна пошта</label><input id="setEmail" value="" /></div>
+          <div class="field"><label>Телефон</label><input value="+38 (093) 741-86-95" /></div>
+          <div class="field"><label>Відділення Нової Пошти</label><input value="Київ, Відділення №14" /></div>
+        </div>
+        <button class="btn-save" onclick="alert('Дані збережено!')">Зберегти зміни</button>
+      </div>
+    </section>
+
+    <section class="panel" id="tab-creator">
+      <div class="order-card glass" style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+        <div>
+          <h3 style="font-size:20px;font-weight:900;margin-bottom:6px;">Ти музикант або творець?</h3>
+          <p style="font-size:14px;color:var(--muted);max-width:520px;line-height:1.5;">Підключи кабінет творця без вкладень на старті — отримай базову сторінку, 1 безкоштовний дизайн та можливість завантажити до 10 товарів.</p>
+        </div>
+        <a href="https://seller.why-not.com.ua/become-partner" target="_blank" class="btn-save" style="margin:0;text-decoration:none;">Відкрити кабінет →</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem('whynot_user') || '{"name":"Гість Why Not?","email":"official@why-not.com.ua"}');
+    document.getElementById('uName').textContent = user.name;
+    document.getElementById('uEmail').textContent = user.email;
+    document.getElementById('setName').value = user.name;
+    document.getElementById('setEmail').value = user.email;
+    const favs = JSON.parse(localStorage.getItem('whynot_liked') || '[]');
+    document.getElementById('uFavs').textContent = favs.length;
+
+    window.switchTab = (id, btn) => {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+    };
+    window.logout = () => {
+      localStorage.removeItem('whynot_user');
+      window.location.href = 'index.html';
+    };
+  </script>
+</body>
+</html>

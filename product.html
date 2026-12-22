@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why Not? — Детальний перегляд товару</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    /* Sleek custom Why Not? scrollbars */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.03); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb { background: rgba(89, 41, 167, 0.55); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(123, 79, 201, 0.85); }
+    * { scrollbar-width: thin; scrollbar-color: rgba(89, 41, 167, 0.55) transparent; }
+    :root { --bg: #080112; --accent: #5929A7; --accent-bright: #7B4FC9; --sale-red: #dc2626; --text: #fff; --muted: rgba(255,255,255,0.65); }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+      background:
+        radial-gradient(ellipse 75% 45% at 50% -10%, rgba(89, 41, 167, 0.18), transparent 60%),
+        #080112;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .glass {
+      position: relative;
+      background: linear-gradient(135deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.03) 40%, rgba(255,255,255,0.015) 70%, rgba(255,255,255,0.05) 100%);
+      backdrop-filter: blur(14px) saturate(165%);
+      -webkit-backdrop-filter: blur(14px) saturate(165%);
+      box-shadow: 0 18px 44px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.22);
+    }
+    .glass::after {
+      content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.34), rgba(255,255,255,0.08) 40%, rgba(255,255,255,0.18));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+    }
+    .glass-overlay {
+      position: relative;
+      background: rgba(27, 0, 68, 0.88);
+      backdrop-filter: blur(28px) saturate(180%);
+      box-shadow: 0 22px 60px rgba(0,0,0,0.72), inset 0 1px 0 rgba(255,255,255,0.18);
+    }
+
+    header {
+      position: sticky; top: 14px; z-index: 100; max-width: 1280px; margin: 14px auto 0; padding: 0 24px;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    header.nav-hidden { transform: translateY(calc(-100% - 24px)); opacity: 0; pointer-events: none; }
+    .nav-bar {
+      position: relative; isolation: isolate; display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; padding: 10px 18px; border-radius: 999px;
+      background: rgba(27, 0, 68, 0.32);
+      backdrop-filter: blur(8px) url(#prism-warp-filter) saturate(165%) contrast(1.06);
+      -webkit-backdrop-filter: blur(8px) saturate(165%);
+      box-shadow: 0 14px 28px rgba(0,0,0,0.34), inset 0 1px 1.5px rgba(255,255,255,0.32);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: 800; font-size: 18px; }
+    .brand img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
+    .icon-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 38px; padding: 0 13px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.06);
+      color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.14); }
+    .badge { background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; min-width: 18px; height: 18px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; padding: 0 5px; }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 28px 24px 48px; }
+    .crumbs { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; font-size: 13px; color: var(--muted); }
+    .crumbs a { color: #fff; text-decoration: none; font-weight: 600; }
+    .status-dot { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #a7f3d0; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.28); padding: 5px 12px; border-radius: 999px; }
+
+    .pdp-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 40px; align-items: start; }
+    .gallery-layout { display: grid; grid-template-columns: 78px 1fr; gap: 14px; align-items: start; }
+    .thumbs-vert { display: flex; flex-direction: column; gap: 10px; }
+    .thumb { width: 78px; height: 102px; object-fit: cover; border-radius: 12px; cursor: pointer; opacity: 0.65; border: 2px solid transparent; transition: all .15s; background: #ffffff; }
+    .thumb.active, .thumb:hover { opacity: 1; border-color: #7B4FC9; }
+    .main-img-wrap { position: relative; border-radius: 26px; overflow: hidden; background: #ffffff; }
+    .main-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; }
+    .gal-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.24);
+      background: rgba(8, 1, 18, 0.56);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff; font-size: 22px; line-height: 1;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      transition: background .18s, transform .18s;
+    }
+    .gal-arrow:hover { background: rgba(89, 41, 167, 0.85); transform: translateY(-50%) scale(1.08); }
+    .gal-prev { left: 12px; }
+    .gal-next { right: 12px; }
+    .gal-counter {
+      position: absolute; bottom: 12px; right: 14px;
+      background: rgba(8, 1, 18, 0.68); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.16); color: #fff;
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    }
+
+    /* Artist Track Player Card */
+    .track-card { margin-top: 18px; border-radius: 22px; padding: 16px 18px; display: flex; align-items: center; gap: 14px; }
+    .play-btn {
+      width: 46px; height: 46px; border-radius: 50%; border: none;
+      background: #1db954; color: #09090b; font-size: 18px; font-weight: 900;
+      cursor: pointer; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 20px rgba(29,185,84,0.35); transition: transform .15s;
+    }
+    .play-btn:hover { transform: scale(1.06); }
+    .track-meta { flex: 1; min-width: 0; }
+    .track-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #86efac; }
+    .track-title { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 2px 0; }
+    .track-bar { height: 4px; background: rgba(255,255,255,0.14); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+    .track-prog { height: 100%; width: 32%; background: linear-gradient(90deg, #1db954, #c4b5fd); border-radius: 99px; transition: width .3s; }
+
+    /* Right column */
+    .title-wrap { display: flex; align-items: flex-start; gap: 14px; position: relative; margin-bottom: 10px; }
+    .pdp-title { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 900; letter-spacing: -0.025em; line-height: 1.1; }
+    .disc-sticker {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      padding: 7px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 175, 175, 0.45);
+      box-shadow: 0 0 30px rgba(239, 68, 68, 0.78), 0 8px 22px rgba(220, 38, 38, 0.6);
+      transform: rotate(9deg) translateY(-6px);
+      flex-shrink: 0;
+    }
+    .pdp-rating-row {
+      display: inline-flex; align-items: center; gap: 8px; margin-bottom: 16px;
+      font-size: 13.5px; color: var(--muted); text-decoration: none; cursor: pointer;
+    }
+    .pdp-rating-row:hover { color: #fff; }
+    .pdp-rating-stars { color: #facc15; letter-spacing: 2px; font-size: 15px; }
+    .pdp-rating-score { color: #fff; font-weight: 800; }
+    .price-row { display: flex; align-items: baseline; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+    .price-new { font-size: 34px; font-weight: 300; letter-spacing: -0.02em; color: #fff; }
+    .price-old { font-size: 26px; font-weight: 800; color: rgba(255,255,255,0.62); text-decoration: line-through; text-decoration-color: #ef4444; text-decoration-thickness: 3px; }
+
+    .colors { display: flex; gap: 10px; margin: 8px 0 20px; }
+    .c-dot { width: 28px; height: 28px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.3); cursor: pointer; transition: transform .15s; }
+    .c-dot.active { border-color: #7B4FC9; box-shadow: 0 0 0 2px rgba(123, 79, 201, 0.35); transform: scale(1.12); }
+
+    .size-row { display: flex; gap: 10px; width: 100%; margin: 10px 0 6px; }
+    .size-btn { flex: 1; padding: 12px 0; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.04); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; transition: all .15s; text-align: center; }
+    .size-btn:hover { border-color: rgba(255,255,255,0.5); }
+    .size-btn.active { background: #fff; color: #09090b; border-color: #fff; }
+
+    .preorder-alert {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 18px 0 4px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(16, 16, 22, 0.92);
+      border: 1px solid rgba(249, 115, 22, 0.55);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42), 0 0 20px rgba(249, 115, 22, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .preorder-alert .pa-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(249, 115, 22, 0.18);
+      border: 1px solid rgba(249, 115, 22, 0.48);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .preorder-alert .pa-title { font-size: 14px; font-weight: 800; color: #fb923c; margin-bottom: 3px; }
+    .preorder-alert .pa-text { font-size: 12.5px; color: rgba(255, 255, 255, 0.78); line-height: 1.45; }
+
+    .cta-row { display: flex; gap: 12px; margin: 14px 0 18px; }
+    .btn-cta-white {
+      flex: 1;
+      background: linear-gradient(135deg, #5929A7 0%, #3B1577 55%, #7B4FC9 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 16px 24px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(89, 41, 167, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform .15s, filter .15s, box-shadow .15s;
+    }
+    .btn-cta-white:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(59, 21, 119, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .fav-square {
+      width: 54px; height: 54px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.06); color: #fff; font-size: 21px; cursor: pointer;
+    }
+    .fav-square.liked { color: #7B4FC9; border-color: rgba(123, 79, 201, 0.5); }
+
+    .trust-mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; font-size: 12px; color: var(--muted); }
+    .trust-mini div { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 11px; line-height: 1.4; }
+    .pdp-acc { border-top: 1px solid rgba(255,255,255,0.12); padding: 13px 0; }
+    .pdp-acc summary { list-style: none; cursor: pointer; font-size: 14px; font-weight: 700; display: flex; justify-content: space-between; }
+    .pdp-acc summary::after { content: '+'; font-size: 18px; color: var(--muted); }
+    .pdp-acc[open] summary::after { content: '−'; }
+    .pdp-acc p { margin-top: 9px; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+
+    /* Reviews & Questions Section */
+    .qa-section { margin-top: 52px; border-radius: 28px; padding: 26px 28px; }
+    .qa-tabs { display: flex; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 14px; margin-bottom: 20px; }
+    .qa-tab {
+      padding: 10px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.04); color: var(--muted); font-size: 14px; font-weight: 700;
+      cursor: pointer; transition: all .15s;
+    }
+    .qa-tab.active { background: linear-gradient(135deg, #5929A7, #3B1577); color: #fff; border-color: transparent; box-shadow: 0 6px 20px rgba(89,41,167,0.4); }
+    .qa-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px; align-items: start; }
+    .qa-list { display: flex; flex-direction: column; gap: 12px; }
+    .qa-item { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); border-radius: 18px; padding: 16px; }
+    .qa-item-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 13px; }
+    .qa-verified { font-size: 11px; color: #86efac; background: rgba(16,185,129,0.12); padding: 2px 8px; border-radius: 999px; margin-left: 8px; }
+    .qa-stars { color: #facc15; letter-spacing: 2px; font-size: 14px; margin-bottom: 6px; }
+    .qa-reply { margin-top: 10px; padding: 10px 12px; border-left: 2px solid var(--accent-bright); background: rgba(89,41,167,0.10); border-radius: 0 12px 12px 0; font-size: 12.5px; color: rgba(255,255,255,0.85); }
+    .qa-form { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.10); border-radius: 20px; padding: 18px; }
+    .qa-form h3 { font-size: 15px; font-weight: 800; margin-bottom: 12px; }
+    .qa-input, .qa-textarea {
+      width: 100%; padding: 10px 13px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.06); color: #fff; font-family: inherit; font-size: 13px;
+      margin-bottom: 10px; outline: none;
+    }
+    .qa-input:focus, .qa-textarea:focus { border-color: var(--accent-bright); }
+    .star-pick { display: flex; gap: 6px; margin-bottom: 10px; }
+    .star-pick button { background: none; border: none; font-size: 20px; color: rgba(255,255,255,0.25); cursor: pointer; }
+    .star-pick button.on { color: #facc15; }
+
+    /* Cross-sell section */
+    .rel-title { font-size: 22px; font-weight: 800; margin: 54px 0 18px; }
+    .rel-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .rel-card { border-radius: 24px; padding: 12px; text-decoration: none; color: #fff; display: flex; flex-direction: column; gap: 8px; transition: transform .2s; }
+    .rel-card:hover { transform: translateY(-4px); }
+    .rel-card img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 16px; }
+
+    /* Cart Drawer */
+    .backdrop { position: fixed; inset: 0; background: rgba(8,1,18,0.65); backdrop-filter: blur(6px); z-index: 190; opacity: 0; pointer-events: none; transition: opacity .22s; }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+    .cart-drawer { position: fixed; top: 16px; right: 16px; bottom: 16px; width: 420px; max-width: calc(100vw - 32px); border-radius: 28px; padding: 22px; z-index: 220; display: flex; flex-direction: column; transform: translateX(120%); transition: transform .28s cubic-bezier(0.22, 1, 0.36, 1); }
+    .cart-drawer.open { transform: translateX(0); }
+    .cart-drawer { background: rgba(14, 14, 20, 0.90) !important; }
+    .cart-items { flex: 1; overflow-y: auto; margin: 14px 0 12px; display: flex; flex-direction: column; gap: 10px; }
+    .cart-item { display: flex; gap: 12px; align-items: center; background: rgba(255,255,255,0.06); padding: 10px; border-radius: 16px; }
+    .cart-item img { width: 50px; height: 66px; object-fit: cover; border-radius: 10px; }
+    .qty-stepper { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 2px 4px; }
+    .qty-btn { width: 24px; height: 24px; border-radius: 7px; border: none; background: transparent; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .qty-btn:hover { background: rgba(89,41,167,0.55); }
+    .qty-val { min-width: 18px; text-align: center; font-size: 13px; font-weight: 700; }
+    .promo-box { display: flex; gap: 8px; margin: 8px 0 4px; }
+    .promo-input { flex: 1; padding: 9px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06); color: #fff; font-size: 13px; outline: none; }
+    .promo-input:focus { border-color: var(--accent-bright); }
+    .promo-btn { padding: 0 14px; border-radius: 12px; border: 1px solid rgba(123,79,201,0.45); background: rgba(89,41,167,0.28); color: #fff; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .promo-btn:hover { background: rgba(89,41,167,0.5); }
+    .promo-msg { font-size: 11.5px; color: #86efac; min-height: 14px; margin-bottom: 4px; }
+    .cart-recs { border-top: 1px solid rgba(255,255,255,0.12); padding-top: 10px; margin-bottom: 10px; flex-shrink: 0; }
+    .cart-recs-title { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; }
+    .rec-strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+    .rec-row { flex: 0 0 210px; display: flex; align-items: center; gap: 9px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); border-radius: 14px; padding: 7px 9px; }
+    .rec-row img { width: 38px; height: 48px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
+    .rec-add { width: 30px; height: 30px; border-radius: 9px; border: none; background: var(--accent); color: #fff; font-size: 17px; font-weight: 700; cursor: pointer; flex: 0 0 auto; }
+    .rec-add:hover { background: var(--accent-bright); }
+    .scroll-top-btn {
+      position: fixed; right: 24px; bottom: 24px; width: 48px; height: 48px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.24); background: rgba(8,1,18,0.72);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      color: #fff; font-size: 20px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; z-index: 150;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.48); opacity: 0; pointer-events: none;
+      transform: translateY(14px); transition: opacity .25s ease, transform .25s ease, background .18s ease;
+    }
+    .scroll-top-btn.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .scroll-top-btn:hover { background: #5929A7; transform: translateY(-2px); }
+
+    /* Size Guide Modal */
+    .size-modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -48%) scale(0.96);
+      width: 820px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+      border-radius: 28px;
+      padding: 26px;
+      z-index: 240;
+      background: rgba(14, 14, 20, 0.94);
+      backdrop-filter: blur(28px) saturate(170%);
+      -webkit-backdrop-filter: blur(28px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .size-modal.open { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
+    .sg-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 22px; align-items: stretch; margin-top: 16px; }
+    .sg-visual {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(123, 79, 201, 0.45);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+    }
+    .sg-visual svg { width: 100%; max-width: 230px; height: auto; }
+    .sg-caption { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .sg-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .sg-table th {
+      text-align: left;
+      padding: 11px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .sg-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .sg-table tr td:first-child { font-weight: 800; color: #fff; }
+    .sg-table tr:hover td { background: rgba(89, 41, 167, 0.18); }
+    .sg-table tr.active-row td { background: rgba(89, 41, 167, 0.30); color: #fff; }
+    .sg-note { margin-top: 12px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+    @media (max-width: 760px) { .sg-grid { grid-template-columns: 1fr; } }
+
+    @media (max-width: 900px) { .pdp-grid, .qa-grid { grid-template-columns: 1fr; } .rel-grid { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="prism-warp-filter" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1">
+        <feImage id="map-prism" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="dispMap" />
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="0.28" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <main class="container" style="padding-top: 24px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;">
+      <a href="index.html" class="icon-btn glass" style="padding:0 16px;height:42px;font-size:14px;gap:8px;"><span style="font-size:20px;line-height:1;margin-top:-2px;">‹</span> Назад</a>
+      <button class="icon-btn glass" id="cartBtn" style="height:42px;">🛒 <span class="badge" id="cartCount">0</span></button>
+    </div>
+
+    <div class="crumbs">
+      <div><a href="index.html">Головна</a> / <span id="cCreator"></span> / <span id="cCat"></span></div>
+    </div>
+
+    <section class="pdp-grid">
+      <div>
+        <div class="gallery-layout">
+          <div class="thumbs-vert" id="thumbs"></div>
+          <div class="main-img-wrap">
+            <img id="mainImg" class="main-img" src="" alt="" />
+            <button class="gal-arrow gal-prev" id="galPrev" title="Попереднє фото">‹</button>
+            <button class="gal-arrow gal-next" id="galNext" title="Наступне фото">›</button>
+            <span class="gal-counter" id="galCounter">1 / 3</span>
+          </div>
+        </div>
+
+        <!-- Artist Track Widget -->
+        <div class="track-card glass">
+          <button class="play-btn" id="playBtn" title="Прослухати трек">▶</button>
+          <div class="track-meta">
+            <div class="track-label">🎵 Трек виконавця</div>
+            <div class="track-title" id="trackTitle"></div>
+            <div class="track-bar"><div class="track-prog" id="trackProg"></div></div>
+          </div>
+          <a id="trackLink" href="#" target="_blank" class="icon-btn" style="font-size:12px;">Spotify ↗</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="title-wrap">
+          <h1 class="pdp-title" id="pTitle"></h1>
+          <span class="disc-sticker">-15%</span>
+        </div>
+        <a href="#qaSection" class="pdp-rating-row" id="pdpRatingRow">
+          <span class="pdp-rating-stars" id="pdpStars">★★★★★</span>
+          <span class="pdp-rating-score" id="pdpAvg">5.0</span>
+          <span id="pdpRevLabel">· 2 відгуки</span>
+        </a>
+        <div class="price-row">
+          <span class="price-new" id="pPrice"></span>
+          <span class="price-old" id="pOld"></span>
+        </div>
+
+        <div style="font-size:13px;color:var(--muted);">Колір: <b id="pColorName" style="color:#fff;"></b></div>
+        <div class="colors" id="pColors"></div>
+
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted);">
+          <span>Оберіть розмір:</span>
+          <a href="#" style="color:#fff;" onclick="openSizeGuide();return false;">📏 Таблиця розмірів</a>
+        </div>
+        <div class="size-row" id="pSizes"></div>
+
+        <div class="preorder-alert">
+          <span class="pa-icon">⏳</span>
+          <div>
+            <div class="pa-title">Товар доступний за попереднім замовленням</div>
+            <div class="pa-text">Виготовляється індивідуально після оформлення · Відправка протягом 7–14 робочих днів.</div>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <button class="btn-cta-white" id="buyBtn"></button>
+          <button class="fav-square" id="favBtn" title="В обране">♡</button>
+        </div>
+
+        <div class="trust-mini">
+          <div><b>Друк під замовлення</b><br/>протягом 7–14 роб. днів</div>
+          <div><b>Monobank / НП</b><br/>онлайн чи післяплата</div>
+          <div><b>Повернення</b><br/>14 днів</div>
+        </div>
+
+        <details class="pdp-acc" open>
+          <summary>Опис товару</summary>
+          <p id="pDesc"></p>
+        </details>
+        <details class="pdp-acc">
+          <summary>Характеристики та догляд</summary>
+          <p>100% бавовна · Стійкий ДТФ-принт · Унісекс-крій · Прання до 30 °C навиворіт · Виробник: Why Not?</p>
+        </details>
+        <details class="pdp-acc">
+          <summary>Доставка та оплата</summary>
+          <p>Доставка Новою Поштою по всій Україні (відділення або поштомат). Оплата карткою Monobank або при отриманні.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Interactive Reviews & Questions Section -->
+    <section class="qa-section glass" id="qaSection">
+      <div class="qa-tabs">
+        <button class="qa-tab active" id="tabReviews" onclick="switchQaTab('reviews')">★ Відгуки (<span id="revCount">2</span>)</button>
+        <button class="qa-tab" id="tabQuestions" onclick="switchQaTab('questions')">? Запитання (<span id="qCount">2</span>)</button>
+      </div>
+      <div class="qa-grid">
+        <div class="qa-list" id="qaList"></div>
+        <div class="qa-form" id="qaFormBox">
+          <h3 id="qaFormTitle">Залишити відгук про товар</h3>
+          <div class="star-pick" id="starPick">
+            <button class="on" onclick="setRating(1)">★</button>
+            <button class="on" onclick="setRating(2)">★</button>
+            <button class="on" onclick="setRating(3)">★</button>
+            <button class="on" onclick="setRating(4)">★</button>
+            <button class="on" onclick="setRating(5)">★</button>
+          </div>
+          <input class="qa-input" id="qaName" placeholder="Ваше ім’я" />
+          <textarea class="qa-textarea" id="qaText" rows="3" placeholder="Поділіться враженням про якість, розмір та принт..."></textarea>
+          <button class="btn-cta-white" style="width:100%;padding:12px;" id="qaSubmit">Надіслати відгук</button>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="rel-title">Доповни образ — ще від творців Why Not?</h2>
+    <section class="rel-grid" id="relGrid"></section>
+  </main>
+
+  <button class="scroll-top-btn" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Повернутись нагору" aria-label="Повернутись нагору"><span style="display:inline-block;transform:rotate(90deg);font-size:24px;line-height:1;">‹</span></button>
+  <div class="backdrop" id="backdrop"></div>
+  <div class="size-modal" id="sizeGuideModal" role="dialog" aria-modal="true" aria-label="Таблиця розмірів">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <h3 style="font-size:20px;font-weight:800;letter-spacing:-0.02em;">Таблиця розмірів</h3>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:2px;">Порівняйте параметри з вашою улюбленою річчю на рівній поверхні</div>
+      </div>
+      <button class="icon-btn" onclick="closeSizeGuide()">✕</button>
+    </div>
+    <div class="sg-grid">
+      <div class="sg-visual">
+        <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Схема замірів A B C">
+          <path d="M72 36 L98 28 C106 38 134 38 142 28 L168 36 L210 72 L188 104 L168 88 L168 208 L72 208 L72 88 L52 104 L30 72 Z" stroke="rgba(255,255,255,0.75)" stroke-width="2.5" stroke-linejoin="round" fill="rgba(89,41,167,0.12)"/>
+          <!-- A: Length -->
+          <line x1="120" y1="36" x2="120" y2="206" stroke="#a78bfa" stroke-width="2" stroke-dasharray="4 4"/>
+          <circle cx="120" cy="118" r="12" fill="#5929A7"/>
+          <text x="120" y="122" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">A</text>
+          <!-- B: Chest Width -->
+          <line x1="74" y1="92" x2="166" y2="92" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 4"/>
+          <circle cx="146" cy="92" r="11" fill="#0284c7"/>
+          <text x="146" y="96" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">B</text>
+          <!-- C: Sleeve -->
+          <line x1="168" y1="38" x2="204" y2="76" stroke="#fb923c" stroke-width="2" stroke-dasharray="4 4"/>
+          <circle cx="192" cy="54" r="11" fill="#ea580c"/>
+          <text x="192" y="58" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">C</text>
+        </svg>
+        <div class="sg-caption">
+          <b style="color:#fff;">Місце під вашу схему замірів (PNG / фото)</b><br/>
+          <b>A</b> — довжина по спині · <b>B</b> — ширина грудей · <b>C</b> — довжина рукава
+        </div>
+      </div>
+      <div>
+        <table class="sg-table">
+          <thead>
+            <tr>
+              <th>Розмір</th>
+              <th>A · Довжина</th>
+              <th>B · Ширина</th>
+              <th>C · Рукав</th>
+            </tr>
+          </thead>
+          <tbody id="sgTableBody">
+            <tr data-sz="S"><td>S</td><td>69 см</td><td>48 см</td><td>20 см</td></tr>
+            <tr data-sz="M"><td>M</td><td>72 см</td><td>53 см</td><td>21 см</td></tr>
+            <tr data-sz="L"><td>L</td><td>74 см</td><td>56 см</td><td>22 см</td></tr>
+            <tr data-sz="XL"><td>XL</td><td>76 см</td><td>61 см</td><td>23 см</td></tr>
+            <tr data-sz="2XL"><td>2XL</td><td>78 см</td><td>66 см</td><td>24 см</td></tr>
+            <tr data-sz="3XL"><td>3XL</td><td>80 см</td><td>70 см</td><td>25 см</td></tr>
+          </tbody>
+        </table>
+        <div class="sg-note">
+          Унісекс-крій · Допустима похибка замірів ±1–2 см. Якщо сумніваєтесь між двома розмірами — обирайте більший для вільнішої посадки.
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="cart-drawer glass-overlay" id="cartDrawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="font-size:18px;font-weight:800;">Кошик</h3>
+      <button class="icon-btn" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-recs">
+      <div class="cart-recs-title">Також рекомендуємо</div>
+      <div class="rec-strip" id="cartRecs"></div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.14);padding-top:10px;">
+      <div class="promo-box">
+        <input class="promo-input" id="promoInput" placeholder="Промокод (напр. WHYNOT10)" />
+        <button class="promo-btn" id="promoApply">Застосувати</button>
+      </div>
+      <div class="promo-msg" id="promoMsg"></div>
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:16px;margin-bottom:12px;">
+        <span>Разом:</span><span id="cartTotal">0 грн</span>
+      </div>
+      <button class="btn-cta-white" style="width:100%;" onclick="alert('Замовлення оформлено!')">Оформити замовлення</button>
+    </div>
+  </aside>
+
+  <script>
+    const products = [
+      { id: 1, title: 'Худі «Страхи»', creator: 'Страхи', cat: 'Худі', price: 1530, oldPrice: 1800, sizes: ['S','M','L','XL','2XL'],
+        track: 'Страхи — Барви розуму', spotify: 'https://open.spotify.com/search/%D0%A1%D1%82%D1%80%D0%B0%D1%85%D0%B8',
+        desc: 'Худі з логотипом гурту «Страхи» — вільний унісекс-крій із капюшоном і кишенею-кенгуру. Глітч-принт на грудях із білими та червоними акцентами.',
+        colors: [
+          { name: 'Чорний', hex: '#111', img: 'assets/hoodie_black.webp', gallery: ['assets/hoodie_black.webp', 'assets/hoodie_black_2.webp', 'assets/hoodie_black_3.webp'] },
+          { name: 'Білий', hex: '#f4f4f5', img: 'assets/hoodie_white.jpg', gallery: ['assets/hoodie_white.jpg', 'assets/hoodie_white_2.jpg', 'assets/hoodie_white_3.jpg'] }
+        ] },
+      { id: 2, title: 'Футболка «Страхи»', creator: 'Страхи', cat: 'Футболки', price: 731, oldPrice: 860, sizes: ['S','M','L','XL','2XL','3XL'],
+        track: 'Страхи — Нічні вогні', spotify: 'https://open.spotify.com/search/%D0%A1%D1%82%D1%80%D0%B0%D1%85%D0%B8',
+        desc: 'Базова футболка з логотипом гурту «Страхи» у вільному крої оверсайз. Принт у стилі глітч із розірваними краями та червоно-білими акцентами.',
+        colors: [{ name: 'Чорний', hex: '#111', img: 'assets/tshirt_black.webp' }, { name: 'Білий', hex: '#f4f4f5', img: 'assets/tshirt_white.jpg' }] },
+      { id: 3, title: 'Футболка «Барви розуму»', creator: 'Страхи', cat: 'Футболки', price: 884, oldPrice: 1040, sizes: ['S','M','L','XL','2XL','3XL'],
+        track: 'Страхи — Барви розуму', spotify: 'https://open.spotify.com/search/%D0%A1%D1%82%D1%80%D0%B0%D1%85%D0%B8',
+        desc: 'Чорна бавовняна футболка з двостороннім принтом: спереду атмосферний арт «Барви розуму», на спині — великий фірмовий логотип гурту.',
+        colors: [{ name: 'Чорний', hex: '#111', img: 'assets/barvy.webp' }] },
+      { id: 4, title: 'Худі «Тетяна Жила»', creator: 'Тетяна Жила', cat: 'Худі', price: 1496, oldPrice: 1760, sizes: ['S','M','L','XL','2XL'],
+        track: 'Тетяна Жила — Топ трек', spotify: 'https://open.spotify.com/search/%D0%A2%D0%B5%D1%82%D1%8F%D0%BD%D0%B0%20%D0%96%D0%B8%D0%BB%D0%B0',
+        desc: 'Тепле худі з авторським дизайном Тетяни Жили. Доступне у чорному та білому кольорах.',
+        colors: [{ name: 'Чорний', hex: '#111', img: 'assets/hoodie_black.webp' }, { name: 'Білий', hex: '#f4f4f5', img: 'assets/hoodie_white.jpg' }] },
+      { id: 5, title: 'Футболка «Тетяна Жила»', creator: 'Тетяна Жила', cat: 'Футболки', price: 595, oldPrice: 700, sizes: ['S','M','L','XL','2XL'],
+        track: 'Тетяна Жила — Топ трек', spotify: 'https://open.spotify.com/search/%D0%A2%D0%B5%D1%82%D1%8F%D0%BD%D0%B0%20%D0%96%D0%B8%D0%BB%D0%B0',
+        desc: 'Легка бавовняна футболка з фірмовим принтом Тетяни Жили у двох базових кольорах.',
+        colors: [{ name: 'Білий', hex: '#f4f4f5', img: 'assets/tshirt_white.jpg' }, { name: 'Чорний', hex: '#111', img: 'assets/tshirt_black.webp' }] },
+      { id: 6, title: 'Футболка «Алкоголізм»', creator: 'Морська хвороба', cat: 'Футболки', price: 799, oldPrice: 940, sizes: ['S','M','L','XL','2XL'],
+        track: 'Морська хвороба — Слухай мене', spotify: 'https://open.spotify.com/search/%D0%9C%D0%BE%D1%80%D1%81%D1%8C%D0%BA%D0%B0%20%D1%85%D0%B2%D0%BE%D1%80%D0%BE%D0%B1%D0%B0',
+        desc: 'Офіційний мерч гурту «Морська хвороба» — пряма бавовняна футболка зі стійким ДТФ-принтом.',
+        colors: [{ name: 'Чорний', hex: '#111', img: 'assets/tshirt_black.webp' }] }
+    ];
+
+    const pid = Number(new URLSearchParams(location.search).get('id')) || 1;
+    const prod = products.find(p => p.id === pid) || products[0];
+    let colorIdx = 0, photoIdx = 0, chosenSize = prod.sizes[2] || prod.sizes[0], playing = false, progTimer = null, prog = 32;
+    const cart = JSON.parse(localStorage.getItem('whynot_cart') || '[]');
+
+    document.title = `${prod.title} — Why Not?`;
+    document.getElementById('cCreator').textContent = prod.creator;
+    document.getElementById('cCat').textContent = prod.cat;
+    document.getElementById('pTitle').textContent = prod.title;
+    document.getElementById('pPrice').textContent = prod.price + ' грн';
+    document.getElementById('pOld').textContent = prod.oldPrice + ' грн';
+    document.getElementById('pDesc').textContent = prod.desc;
+    document.getElementById('buyBtn').textContent = 'Додати в кошик';
+    document.getElementById('trackTitle').textContent = prod.track;
+    document.getElementById('trackLink').href = prod.spotify;
+
+    function getGallery() {
+      const c = prod.colors[colorIdx];
+      return c.gallery && c.gallery.length ? c.gallery : [c.img, c.img, c.img];
+    }
+    function renderMedia() {
+      const c = prod.colors[colorIdx];
+      const gal = getGallery();
+      if (photoIdx >= gal.length) photoIdx = 0;
+      document.getElementById('mainImg').src = gal[photoIdx];
+      document.getElementById('galCounter').textContent = `${photoIdx + 1} / ${gal.length}`;
+      document.getElementById('pColorName').textContent = c.name;
+      document.getElementById('pColors').innerHTML = prod.colors.map((col, i) => `<span class="c-dot ${i===colorIdx?'active':''}" style="background:${col.hex}" onclick="colorIdx=${i};photoIdx=0;renderMedia()"></span>`).join('');
+      document.getElementById('thumbs').innerHTML = gal.map((src, i) => `<img class="thumb ${i===photoIdx?'active':''}" src="${src}" onclick="photoIdx=${i};renderMedia()" />`).join('');
+    }
+    document.getElementById('galPrev').onclick = () => { const g = getGallery(); photoIdx = (photoIdx - 1 + g.length) % g.length; renderMedia(); };
+    document.getElementById('galNext').onclick = () => { const g = getGallery(); photoIdx = (photoIdx + 1) % g.length; renderMedia(); };
+    document.getElementById('pSizes').innerHTML = prod.sizes.map(s => `<button class="size-btn ${s===chosenSize?'active':''}" onclick="chosenSize='${s}';this.parentElement.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active')">${s}</button>`).join('');
+    document.getElementById('relGrid').innerHTML = products.filter(x => x.id !== prod.id).slice(0, 4).map(r => `
+      <a class="rel-card glass" href="product.html?id=${r.id}">
+        <img src="${r.colors[0].img}" alt="${r.title}" />
+        <div style="font-size:11px;color:#c4b5fd;font-weight:700;text-transform:uppercase;">${r.creator}</div>
+        <div style="font-weight:700;font-size:14px;">${r.title}</div>
+        <div style="font-weight:900;font-size:16px;">${r.price} грн</div>
+      </a>
+    `).join('');
+
+    document.getElementById('playBtn').onclick = () => {
+      playing = !playing;
+      document.getElementById('playBtn').textContent = playing ? '❚❚' : '▶';
+      if (playing) { progTimer = setInterval(() => { prog = (prog + 2) % 100; document.getElementById('trackProg').style.width = prog + '%'; }, 350); }
+      else clearInterval(progTimer);
+    };
+    document.getElementById('favBtn').onclick = function() { this.classList.toggle('liked'); this.textContent = this.classList.contains('liked') ? '♥' : '♡'; };
+    function addItemToCart(item) {
+      const existing = cart.find(x => x.title === item.title && x.chosenColor === item.chosenColor && x.chosenSize === item.chosenSize);
+      if (existing) existing.qty = (existing.qty || 1) + 1;
+      else cart.push({ ...item, qty: 1 });
+      localStorage.setItem('whynot_cart', JSON.stringify(cart));
+      renderCart();
+    }
+    window.changeQty = (idx, delta) => {
+      cart[idx].qty = (cart[idx].qty || 1) + delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      localStorage.setItem('whynot_cart', JSON.stringify(cart));
+      renderCart();
+    };
+    document.getElementById('buyBtn').onclick = () => {
+      addItemToCart({ title: prod.title, price: prod.price, chosenColor: prod.colors[colorIdx].name, chosenImg: prod.colors[colorIdx].img, chosenSize });
+      openCart();
+    };
+
+    let promoDiscount = 0;
+    const cartRecItems = [
+      { title: 'Футболка «Страхи»', price: 731, chosenColor: 'Білий', chosenImg: 'assets/tshirt_white.jpg', chosenSize: 'L' },
+      { title: 'Футболка «Барви розуму»', price: 884, chosenColor: 'Чорний', chosenImg: 'assets/barvy.webp', chosenSize: 'L' },
+      { title: 'Футболка «Тетяна Жила»', price: 595, chosenColor: 'Білий', chosenImg: 'assets/tshirt_white.jpg', chosenSize: 'M' }
+    ];
+    window.addRecToCart = (idx) => addItemToCart(cartRecItems[idx]);
+    document.getElementById('promoApply').onclick = () => {
+      const code = document.getElementById('promoInput').value.trim().toUpperCase();
+      if (!code) return;
+      promoDiscount = 0.10;
+      document.getElementById('promoMsg').textContent = `✓ Промокод ${code} застосовано (-10%)`;
+      renderCart();
+    };
+    function openCart() { document.getElementById('backdrop').classList.add('open'); document.getElementById('cartDrawer').classList.add('open'); document.documentElement.style.overflow = 'hidden'; document.body.style.overflow = 'hidden'; }
+    window.closeCart = () => { document.getElementById('backdrop').classList.remove('open'); document.getElementById('cartDrawer').classList.remove('open'); document.documentElement.style.overflow = ''; document.body.style.overflow = ''; };
+    function renderCart() {
+      const totalCount = cart.reduce((s, p) => s + (p.qty || 1), 0);
+      document.getElementById('cartCount').textContent = totalCount;
+      document.getElementById('cartItems').innerHTML = cart.length ? cart.map((p, i) => `
+        <div class="cart-item">
+          <img src="${p.chosenImg}" />
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.title}</div>
+            <div style="font-size:11px;color:var(--muted);">${p.chosenColor} · ${p.chosenSize}</div>
+            <div style="font-size:12px;color:#c4b5fd;font-weight:700;">${p.price * (p.qty || 1)} грн</div>
+          </div>
+          <div class="qty-stepper">
+            <button class="qty-btn" title="Зменшити" onclick="changeQty(${i}, -1)">−</button>
+            <span class="qty-val">${p.qty || 1}</span>
+            <button class="qty-btn" title="Додати ще 1" onclick="changeQty(${i}, 1)">+</button>
+          </div>
+          <button class="icon-btn" style="height:28px;padding:0 8px;" title="Видалити" onclick="cart.splice(${i},1);localStorage.setItem('whynot_cart',JSON.stringify(cart));renderCart()">✕</button>
+        </div>
+      `).join('') : '<p style="color:var(--muted);font-size:13px;">Кошик порожній</p>';
+      document.getElementById('cartRecs').innerHTML = cartRecItems.map((r, i) => `
+        <div class="rec-row"><img src="${r.chosenImg}" /><div style="flex:1;min-width:0;"><div style="font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.title}</div><div style="font-size:11.5px;color:#c4b5fd;font-weight:700;">${r.price} грн</div></div><button class="rec-add" title="Додати" onclick="addRecToCart(${i})">+</button></div>
+      `).join('');
+      const raw = cart.reduce((s, p) => s + p.price * (p.qty || 1), 0);
+      const total = Math.round(raw * (1 - promoDiscount));
+      document.getElementById('cartTotal').textContent = promoDiscount ? `${total} грн (-10%)` : `${total} грн`;
+    }
+    document.getElementById('cartBtn').onclick = openCart;
+    document.getElementById('backdrop').onclick = closeCart;
+
+    // Interactive Reviews & Questions logic
+    let qaMode = 'reviews', userRating = 5;
+    const reviewsData = [
+      { name: 'Олександр К.', date: '18.12.2026', stars: 5, text: 'Якість тканини топ, принт дуже чіткий і після прання як новий. Брав L — сів ідеально оверсайз!' },
+      { name: 'Дарина М.', date: '11.12.2026', stars: 5, text: 'Замовляла білий варіант на подарунок — виглядає вживу ще крутіше, ніж на фото. Дякую!' }
+    ];
+    const questionsData = [
+      { name: 'Максим', date: '19.12.2026', text: 'Підкажіть, будь ласка, на зріст 182 см і вагу 78 кг краще взяти L чи XL?', reply: 'Why Not?: Якщо любите вільну посадку — беріть XL, для класичної посадки підійде L.' },
+      { name: 'Аліна', date: '14.12.2026', text: 'Чи можна оплатити при отриманні на Новій Пошті?', reply: 'Why Not?: Так, доступна оплата як онлайн через Monobank, так і при отриманні у відділенні НП.' }
+    ];
+    window.setRating = (n) => {
+      userRating = n;
+      document.querySelectorAll('#starPick button').forEach((b, i) => b.classList.toggle('on', i < n));
+    };
+    window.switchQaTab = (mode) => {
+      qaMode = mode;
+      document.getElementById('tabReviews').classList.toggle('active', mode === 'reviews');
+      document.getElementById('tabQuestions').classList.toggle('active', mode === 'questions');
+      document.getElementById('starPick').style.display = mode === 'reviews' ? 'flex' : 'none';
+      document.getElementById('qaFormTitle').textContent = mode === 'reviews' ? 'Залишити відгук про товар' : 'Поставити запитання про товар';
+      document.getElementById('qaText').placeholder = mode === 'reviews' ? 'Поділіться враженням про якість, розмір та принт...' : 'Напишіть ваше запитання щодо розміру, доставки чи тканини...';
+      document.getElementById('qaSubmit').textContent = mode === 'reviews' ? 'Надіслати відгук' : 'Надіслати запитання';
+      renderQa();
+    };
+    function renderQa() {
+      document.getElementById('revCount').textContent = reviewsData.length;
+      document.getElementById('qCount').textContent = questionsData.length;
+      const avg = reviewsData.length ? (reviewsData.reduce((s, r) => s + r.stars, 0) / reviewsData.length) : 0;
+      const rounded = Math.round(avg);
+      document.getElementById('pdpStars').textContent = '★'.repeat(rounded) + '☆'.repeat(5 - rounded);
+      document.getElementById('pdpAvg').textContent = avg.toFixed(1);
+      document.getElementById('pdpRevLabel').textContent = `· ${reviewsData.length} ${reviewsData.length === 1 ? 'відгук' : (reviewsData.length >= 2 && reviewsData.length <= 4 ? 'відгуки' : 'відгуків')}`;
+      const list = document.getElementById('qaList');
+      if (qaMode === 'reviews') {
+        list.innerHTML = reviewsData.map(r => `
+          <div class="qa-item">
+            <div class="qa-item-head"><div><b>${r.name}</b><span class="qa-verified">✓ Підтверджена покупка</span></div><span style="color:var(--muted);font-size:12px;">${r.date}</span></div>
+            <div class="qa-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</div>
+            <p style="font-size:13.5px;color:rgba(255,255,255,0.85);line-height:1.5;">${r.text}</p>
+          </div>
+        `).join('');
+      } else {
+        list.innerHTML = questionsData.map(q => `
+          <div class="qa-item">
+            <div class="qa-item-head"><b>${q.name}</b><span style="color:var(--muted);font-size:12px;">${q.date}</span></div>
+            <p style="font-size:13.5px;color:#fff;line-height:1.5;">${q.text}</p>
+            ${q.reply ? `<div class="qa-reply">${q.reply}</div>` : '<div class="qa-reply" style="opacity:0.7;">Очікує відповіді менеджера Why Not?</div>'}
+          </div>
+        `).join('');
+      }
+    }
+    document.getElementById('qaSubmit').onclick = () => {
+      const name = document.getElementById('qaName').value.trim() || 'Покупець';
+      const text = document.getElementById('qaText').value.trim();
+      if (!text) return;
+      const today = '22.12.2026';
+      if (qaMode === 'reviews') reviewsData.unshift({ name, date: today, stars: userRating, text });
+      else questionsData.unshift({ name, date: today, text, reply: '' });
+      document.getElementById('qaName').value = '';
+      document.getElementById('qaText').value = '';
+      renderQa();
+    };
+
+    renderMedia(); renderCart(); renderQa();
+    window.openSizeGuide = () => {
+      document.getElementById('backdrop').classList.add('open');
+      document.getElementById('sizeGuideModal').classList.add('open');
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+      document.querySelectorAll('#sgTableBody tr').forEach(tr => tr.classList.toggle('active-row', tr.dataset.sz === chosenSize));
+    };
+    window.closeSizeGuide = () => {
+      document.getElementById('sizeGuideModal').classList.remove('open');
+      if (!document.getElementById('cartDrawer').classList.contains('open')) {
+        document.getElementById('backdrop').classList.remove('open');
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+      }
+    };
+    document.getElementById('backdrop').addEventListener('click', () => { closeSizeGuide(); });
+    window.addEventListener('scroll', () => {
+      const tb = document.getElementById('scrollTopBtn');
+      if (tb) tb.classList.toggle('show', window.scrollY > 360);
+    }, { passive: true });
+  </script>
+</body>
+</html>

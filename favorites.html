@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Обране — Why Not?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #080112; --accent: #5929A7; --accent-bright: #7B4FC9; --text: #fff; --muted: rgba(255,255,255,0.65); }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+      background: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(89, 41, 167, 0.24), transparent 60%), #080112;
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 24px 24px 64px; }
+    .glass {
+      position: relative;
+      background: linear-gradient(135deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.03) 40%, rgba(255,255,255,0.015) 70%, rgba(255,255,255,0.05) 100%);
+      backdrop-filter: blur(14px) saturate(165%);
+      -webkit-backdrop-filter: blur(14px) saturate(165%);
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 18px 44px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.22);
+    }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+    .icon-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 42px; padding: 0 16px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18); background: rgba(8,1,18,0.56);
+      color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer;
+      transition: background .18s;
+    }
+    .icon-btn:hover { background: rgba(89,41,167,0.75); }
+    h1 { font-size: clamp(1.8rem, 3.2vw, 2.4rem); font-weight: 900; letter-spacing: -0.025em; margin-bottom: 6px; }
+    .sub { font-size: 14px; color: var(--muted); margin-bottom: 26px; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .p-card { border-radius: 26px; padding: 12px; display: flex; flex-direction: column; gap: 10px; transition: transform .25s ease, box-shadow .25s ease; }
+    .p-card:hover { transform: translateY(-8px); box-shadow: 0 24px 52px rgba(0,0,0,0.55), 0 0 32px rgba(89,41,167,0.45); }
+    .p-img-wrap { position: relative; border-radius: 18px; overflow: hidden; background: #fff; aspect-ratio: 3/4; cursor: pointer; }
+    .p-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .p-fav { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.22); background: rgba(8,1,18,0.7); color: #7B4FC9; cursor: pointer; font-size: 16px; }
+    .p-meta { font-size: 11px; color: var(--accent-bright); font-weight: 700; text-transform: uppercase; }
+    .p-title { font-size: 15px; font-weight: 700; cursor: pointer; }
+    .p-price { display: flex; align-items: baseline; gap: 8px; }
+    .p-price .new { font-size: 18px; font-weight: 900; }
+    .p-price .old { font-size: 13px; color: rgba(255,255,255,0.42); text-decoration: line-through; }
+    .p-buy { width: 100%; padding: 11px; border-radius: 14px; border: none; background: #5929A7; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .p-buy:hover { filter: brightness(1.12); }
+    .empty-box {
+      border-radius: 26px; padding: 52px 24px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+    }
+    .empty-box p { color: var(--muted); font-size: 14.5px; max-width: 380px; line-height: 1.5; }
+    .btn-primary {
+      background: linear-gradient(135deg, #5929A7, #3B1577); color: #fff; border: none;
+      padding: 13px 26px; border-radius: 999px; font-size: 14.5px; font-weight: 700;
+      text-decoration: none; cursor: pointer; box-shadow: 0 10px 28px rgba(89,41,167,0.45);
+    }
+    @media (max-width: 1024px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="top-bar">
+      <a href="index.html" class="icon-btn"><span style="font-size:20px;line-height:1;margin-top:-2px;">‹</span> Назад</a>
+      <button class="icon-btn" id="clearBtn" style="display:none;" onclick="clearFavs()">Очистити обране</button>
+    </div>
+
+    <h1>Обрані товари</h1>
+    <div class="sub" id="favSub">Тут зберігаються всі речі, які ти вподобав</div>
+
+    <section class="grid" id="favGrid"></section>
+  </main>
+
+  <script>
+    const catalog = [
+      { id: 1, title: 'Худі «Страхи»', creator: 'Страхи', price: 1530, oldPrice: 1800, img: 'assets/hoodie_black.webp' },
+      { id: 2, title: 'Футболка «Страхи»', creator: 'Страхи', price: 731, oldPrice: 860, img: 'assets/tshirt_black.webp' },
+      { id: 3, title: 'Футболка «Барви розуму»', creator: 'Страхи', price: 884, oldPrice: 1040, img: 'assets/barvy.webp' },
+      { id: 4, title: 'Худі «Тетяна Жила»', creator: 'Тетяна Жила', price: 1760, oldPrice: null, img: 'assets/hoodie_black.webp' },
+      { id: 5, title: 'Футболка «Тетяна Жила»', creator: 'Тетяна Жила', price: 595, oldPrice: 700, img: 'assets/tshirt_white.jpg' },
+      { id: 6, title: 'Футболка «Алкоголізм»', creator: 'Морська хвороба', price: 799, oldPrice: 940, img: 'assets/tshirt_black.webp' },
+      { id: 7, title: 'Худі «Несучасний»', creator: 'Несучасний', price: 1650, oldPrice: null, img: 'assets/hoodie_black.webp' },
+      { id: 8, title: 'Футболка «ENNDYOFF»', creator: 'ENNDYOFF', price: 950, oldPrice: null, img: 'assets/tshirt_black.webp' }
+    ];
+
+    localStorage.setItem('whynot_favs_seen', '1');
+    let likedIds = JSON.parse(localStorage.getItem('whynot_liked') || '[]');
+
+    function renderFavs() {
+      const grid = document.getElementById('favGrid');
+      const items = catalog.filter(p => likedIds.includes(p.id));
+      document.getElementById('clearBtn').style.display = items.length ? 'inline-flex' : 'none';
+      document.getElementById('favSub').textContent = items.length
+        ? `Збережено товарів: ${items.length}`
+        : 'Поки що тут порожньо — додай улюблені речі сердечком ♡';
+      if (!items.length) {
+        grid.innerHTML = `<div class="empty-box glass" style="grid-column:1/-1;">
+          <div style="font-size:44px;opacity:0.65;">♡</div>
+          <h3 style="font-size:19px;font-weight:800;">Список обраного порожній</h3>
+          <p>Натискай на сердечко на будь-якій картці в каталозі, щоб зберегти мерч сюди.</p>
+          <a href="index.html" class="btn-primary">Перейти до каталогу</a>
+        </div>`;
+        return;
+      }
+      grid.innerHTML = items.map(p => `
+        <article class="p-card glass">
+          <div class="p-img-wrap" onclick="location.href='product.html?id=${p.id}'">
+            <button class="p-fav" title="Прибрати з обраного" onclick="event.stopPropagation();removeFav(${p.id})">♥</button>
+            <img src="${p.img}" alt="${p.title}" />
+          </div>
+          <div class="p-meta">${p.creator}</div>
+          <div class="p-title" onclick="location.href='product.html?id=${p.id}'">${p.title}</div>
+          <div class="p-price"><span class="new">${p.price} грн</span>${p.oldPrice ? `<span class="old">${p.oldPrice} грн</span>` : ''}</div>
+          <button class="p-buy" onclick="location.href='product.html?id=${p.id}'">Купити</button>
+        </article>
+      `).join('');
+    }
+
+    window.removeFav = (id) => {
+      likedIds = likedIds.filter(x => x !== id);
+      localStorage.setItem('whynot_liked', JSON.stringify(likedIds));
+      renderFavs();
+    };
+    window.clearFavs = () => {
+      likedIds = [];
+      localStorage.setItem('whynot_liked', '[]');
+      renderFavs();
+    };
+    renderFavs();
+  </script>
+</body>
+</html>

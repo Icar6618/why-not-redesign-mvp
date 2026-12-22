@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why Not? — Офіційний мерч українських творців (MVP)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.03); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb { background: rgba(89, 41, 167, 0.55); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(123, 79, 201, 0.85); }
+    * { scrollbar-width: thin; scrollbar-color: rgba(89, 41, 167, 0.55) transparent; }
+    :root {
+      --bg: #080112;
+      --accent: #5929A7;
+      --accent-bright: #7B4FC9;
+      --sale-red: #dc2626;
+      --text: #ffffff;
+      --muted: rgba(255, 255, 255, 0.65);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(89, 41, 167, 0.24), transparent 60%),
+        radial-gradient(ellipse 55% 35% at 88% 25%, rgba(59, 21, 119, 0.14), transparent 55%),
+        #080112;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Silky Clear Glass (Марк 5 — zero lag) */
+    .glass {
+      position: relative;
+      background: linear-gradient(135deg,
+        rgba(255, 255, 255, 0.09) 0%,
+        rgba(255, 255, 255, 0.03) 40%,
+        rgba(255, 255, 255, 0.015) 70%,
+        rgba(255, 255, 255, 0.05) 100%);
+      backdrop-filter: blur(14px) saturate(165%) contrast(1.04);
+      -webkit-backdrop-filter: blur(14px) saturate(165%) contrast(1.04);
+      box-shadow:
+        0 18px 44px rgba(0, 0, 0, 0.42),
+        inset 0 0 20px rgba(255, 255, 255, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+    .glass::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.34), rgba(255,255,255,0.09) 35%, rgba(255,255,255,0.04) 65%, rgba(255,255,255,0.18));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Frosted Overlay Glass (Header, Modals, Cart — crisp readability) */
+    .glass-overlay {
+      position: relative;
+      background: rgba(27, 0, 68, 0.86);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .glass-overlay::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.28), rgba(255,255,255,0.08) 45%, rgba(255,255,255,0.16));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .container { position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+    /* Ambient Levitating 3D Glass Sculptures */
+    .bg-glass-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .bg-shape {
+      position: absolute;
+      user-select: none;
+      will-change: transform;
+      filter: drop-shadow(0 0 28px rgba(89, 41, 167, 0.34));
+      opacity: 0.44;
+    }
+    .bg-s1 { width: 175px; top: 9%; left: 3%; animation: levA 15s ease-in-out infinite; }
+    .bg-s2 { width: 190px; top: 14%; right: 4%; opacity: 0.40; animation: levB 18s ease-in-out infinite; }
+    .bg-s3 { width: 155px; top: 54%; left: 4%; opacity: 0.36; animation: levB 16s ease-in-out infinite -4s; }
+    .bg-s4 { width: 185px; bottom: 8%; right: 5%; opacity: 0.38; animation: levA 20s ease-in-out infinite -7s; }
+    .bg-s5 { width: 140px; top: 72%; left: 46%; opacity: 0.28; animation: levA 22s ease-in-out infinite -11s; }
+    @keyframes levA {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      50% { transform: translate3d(14px, -22px, 0) rotate(5deg); }
+    }
+    @keyframes levB {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      50% { transform: translate3d(-16px, 20px, 0) rotate(-6deg); }
+    }
+
+    /* Sticky Header (hide on scroll down, show on scroll up) */
+    header {
+      position: sticky;
+      top: 14px;
+      z-index: 100;
+      max-width: 1280px;
+      margin: 14px auto 0;
+      padding: 0 24px;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      will-change: transform, opacity;
+    }
+    header.nav-hidden {
+      transform: translateY(calc(-100% - 24px));
+      opacity: 0;
+      pointer-events: none;
+    }
+    .nav-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 22px;
+      background: rgba(8, 1, 18, 0.45) !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.34),
+        0 28px 56px rgba(0, 0, 0, 0.46),
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.32),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.25) !important;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; font-weight: 800; font-size: 17px; letter-spacing: -0.02em; flex-shrink: 0; }
+    .brand img { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 4px;
+      border-radius: 14px;
+      flex-shrink: 0;
+    }
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 14px;
+      border-radius: 10px;
+      color: rgba(255,255,255,0.78);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background .18s, color .18s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: rgba(89, 41, 167, 0.35);
+      color: #fff;
+    }
+    .role-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 40px;
+      gap: 3px;
+      background: rgba(8, 1, 18, 0.65);
+      border: 1px solid rgba(123, 79, 201, 0.35);
+      padding: 3px;
+      border-radius: 999px;
+    }
+    .role-slider {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #5929A7, #3B1577);
+      box-shadow: 0 4px 14px rgba(89, 41, 167, 0.45);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .role-btn {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,0.72);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 0 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color .28s ease;
+      white-space: nowrap;
+    }
+    .role-btn:hover { color: #fff; }
+    .role-btn.active { color: #fff; }
+    .nav-actions { flex: 1; display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .search-group { flex: 1; min-width: 140px; display: flex; align-items: center; gap: 8px; }
+    .search-box { position: relative; flex: 1; min-width: 140px; display: flex; align-items: center; height: 40px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 0 12px 0 14px; gap: 8px; }
+    .search-box input { background: transparent; border: none; outline: none; color: #fff; font-size: 13.5px; width: 100%; }
+    .search-box input::placeholder { color: rgba(255,255,255,0.48); }
+    .search-suggest {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      border-radius: 18px;
+      padding: 6px;
+      background: rgba(14, 10, 22, 0.96);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 140;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+    .search-suggest.open { display: flex; }
+    .ss-item {
+      display: flex; align-items: center; gap: 10px; padding: 8px 10px;
+      border-radius: 12px; text-decoration: none; color: #fff; cursor: pointer;
+      transition: background .15s;
+    }
+    .ss-item:hover { background: rgba(89, 41, 167, 0.35); }
+    .ss-item img { width: 36px; height: 46px; object-fit: cover; border-radius: 8px; background: #fff; flex-shrink: 0; }
+    .ss-title { font-size: 13px; font-weight: 700; line-height: 1.25; }
+    .ss-sub { font-size: 11px; color: var(--muted); }
+    .ss-price { font-size: 12.5px; font-weight: 800; color: #c4b5fd; margin-left: auto; white-space: nowrap; }
+    .icon-btn { position: relative; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; padding: 0 15px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.07); color: #fff; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: background .2s, border-color .2s; }
+    .icon-btn:hover { background: rgba(89, 41, 167, 0.35); border-color: rgba(123, 79, 201, 0.55); }
+    .icon-btn-heart, .icon-btn-search, .icon-btn-sq { width: 40px; padding: 0; font-size: 21px; line-height: 1; }
+    .corner-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #dc2626;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.55), 0 0 0 2px #0e0222;
+      pointer-events: none;
+    }
+    .corner-badge.show { display: inline-flex; }
+    .corner-dot {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ef4444;
+      box-shadow: 0 0 0 2px #0e0222, 0 0 10px rgba(239, 68, 68, 0.85);
+      animation: pulseDot 2s infinite;
+      pointer-events: none;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.7; }
+    }
+
+    .profile-wrap { position: relative; }
+    .profile-menu { position: absolute; top: 48px; right: 0; width: 225px; border-radius: 20px; padding: 8px; display: none; flex-direction: column; gap: 2px; z-index: 120; }
+    .profile-menu.open { display: flex; }
+    .profile-menu a { color: #fff; text-decoration: none; padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 500; }
+    .profile-menu a:hover { background: rgba(255,255,255,0.10); }
+
+    /* Auto-playing MUZIKA / Promo Banner Carousel */
+    .banner-carousel {
+      position: relative;
+      margin-top: 22px;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    .banner-slides {
+      display: flex;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .banner-slide {
+      flex: 0 0 100%;
+      display: block;
+      position: relative;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .banner-slide img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+    .muzika-pill {
+      position: absolute;
+      bottom: 18px;
+      right: 18px;
+      background: rgba(8, 1, 18, 0.76);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+    .banner-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(8, 1, 18, 0.56);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      transition: background 0.18s, transform 0.18s;
+    }
+    .banner-arrow:hover { background: rgba(89, 41, 167, 0.85); transform: translateY(-50%) scale(1.08); }
+    .banner-prev { left: 14px; }
+    .banner-next { right: 14px; }
+    .banner-dots-in {
+      position: absolute !important;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      margin: 0 !important;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(8, 1, 18, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      z-index: 25 !important;
+    }
+    .banner-timer-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.14);
+      z-index: 6;
+    }
+    .banner-timer-fill {
+      height: 100%;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.65);
+      will-change: transform;
+    }
+
+    /* Hero */
+    .hero { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 38px; align-items: center; padding: 48px 0 32px; }
+    .hero h1 { font-size: clamp(2.2rem, 4.2vw, 3.5rem); font-weight: 900; line-height: 1.06; letter-spacing: -0.03em; margin-bottom: 16px; }
+    .hero p { font-size: 16px; line-height: 1.6; color: var(--muted); max-width: 520px; margin-bottom: 26px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn-primary { background: linear-gradient(135deg, #5929A7, #3B1577); color: #fff; border: none; padding: 14px 26px; border-radius: 999px; font-size: 15px; font-weight: 700; cursor: pointer; text-decoration: none; box-shadow: 0 10px 28px rgba(89, 41, 167, 0.42); transition: transform .15s, filter .15s; }
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-glass { color: #fff; padding: 14px 26px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; transition: transform .15s; }
+    .btn-glass:hover { transform: translateY(-2px); }
+
+    .hero-visual {
+      position: relative;
+      border-radius: 30px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+    }
+    .hero-team-slot {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/10;
+      border-radius: 20px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(89, 41, 167, 0.45), transparent 60%),
+        radial-gradient(circle at 80% 80%, rgba(59, 21, 119, 0.4), transparent 60%),
+        rgba(8, 1, 18, 0.85);
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 10px;
+    }
+    .hero-team-slot .hts-title { font-size: 17px; font-weight: 800; color: #fff; }
+    .hero-team-slot .hts-sub { font-size: 13px; color: var(--muted); max-width: 320px; line-height: 1.5; }
+
+    .sec-head { display: flex; align-items: center; justify-content: space-between; margin: 38px 0 16px; }
+    .sec-head h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+    .sec-sub { font-size: 13px; color: var(--muted); }
+
+    /* Creators Square Avatar Carousel */
+    .sec-controls { display: flex; align-items: center; gap: 10px; }
+    .scroll-arrows { display: inline-flex; gap: 6px; }
+    .scroll-btn {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(8, 1, 18, 0.56);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff; font-size: 22px; line-height: 1;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      transition: background .18s, transform .18s;
+    }
+    .scroll-btn:hover { background: rgba(89, 41, 167, 0.85); transform: scale(1.08); }
+    .creators {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 4px 48px 6px 2px;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+      mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+    }
+    .creators::-webkit-scrollbar { display: none; }
+    .creator-card {
+      flex: 0 0 186px;
+      scroll-snap-align: start;
+      border-radius: 22px; padding: 10px; display: flex; flex-direction: column; align-items: center;
+      gap: 9px; cursor: pointer; color: #fff; text-align: center; transition: transform .18s, background .18s;
+    }
+    .creator-card:hover { transform: translateY(-3px); }
+    .creator-card.active { background: rgba(89, 41, 167, 0.28); box-shadow: 0 0 0 1.5px var(--accent-bright), 0 16px 36px rgba(89,41,167,0.3); }
+    .creator-avatar {
+      width: 100%; aspect-ratio: 1/1; border-radius: 16px; object-fit: cover; background: #1B0044;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .creator-name { font-weight: 700; font-size: 13.5px; line-height: 1.2; }
+    .creator-sub { font-size: 11px; color: var(--muted); }
+
+    /* Collections Horizontal Carousel */
+    .collections-grid {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 4px 48px 6px 2px;
+      margin-bottom: 4px;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+      mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+    }
+    .collections-grid::-webkit-scrollbar { display: none; }
+    .carousel-dots {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 12px 0 8px;
+    }
+    .c-indicator {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), height 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease, opacity 0.35s ease;
+    }
+    .c-indicator:first-child, .c-indicator:last-child { width: 5px; height: 5px; background: rgba(255, 255, 255, 0.22); }
+    .c-indicator.active {
+      width: 11px;
+      height: 11px;
+      background: #ffffff;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+    }
+    .col-card {
+      flex: 0 0 385px;
+      scroll-snap-align: start;
+      position: relative; border-radius: 26px; overflow: hidden; height: 220px; cursor: pointer;
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 20px;
+      border: 1px solid rgba(255,255,255,0.14); transition: transform .2s, box-shadow .2s;
+    }
+    .col-card:hover { transform: translateY(-4px); box-shadow: 0 22px 48px rgba(89,41,167,0.28); }
+    .col-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; transition: transform .35s; }
+    .col-card:hover img { transform: scale(1.05); }
+    .col-card::before {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(180deg, rgba(8,1,18,0.12) 0%, rgba(8,1,18,0.88) 100%);
+    }
+    .col-card > * { position: relative; z-index: 2; }
+    .col-tag { display: inline-block; align-self: flex-start; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; background: rgba(89,41,167,0.85); color: #fff; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .col-card h3 { font-size: 18px; font-weight: 900; margin-bottom: 4px; }
+    .col-card p { font-size: 12.5px; color: rgba(255,255,255,0.78); }
+
+    /* Filter Chips & Sort Bar */
+    .filters-bar { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 12px; margin: 18px 0 22px; overflow: visible; }
+    .filters { display: flex; flex-wrap: nowrap; gap: 8px; flex-shrink: 0; }
+    .filter-controls { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; flex-shrink: 0; }
+    .sort-wrap { position: relative; }
+    .sort-trigger {
+      height: 38px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(8, 1, 18, 0.65);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: border-color .18s, background-color .18s;
+    }
+    .sort-trigger:hover, .sort-wrap.open .sort-trigger { border-color: var(--accent-bright); background: rgba(89, 41, 167, 0.35); }
+    .sort-chev { font-size: 15px; line-height: 1; transition: transform .22s ease; display: inline-block; transform: rotate(-90deg); }
+    .sort-wrap.open .sort-chev { transform: rotate(90deg); }
+    .sort-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 245px;
+      padding: 6px;
+      border-radius: 18px;
+      background: rgba(14, 14, 20, 0.94);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .sort-wrap.open .sort-menu { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .sort-opt {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background .15s, color .15s;
+    }
+    .sort-opt:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+    .sort-opt.active { background: rgba(89, 41, 167, 0.38); color: #fff; }
+    .sort-opt.active::after { content: '✓'; color: #c4b5fd; font-weight: 800; }
+    .filter-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .filter-toggle-btn {
+      position: relative;
+      height: 38px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(8, 1, 18, 0.65);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background .18s, border-color .18s;
+    }
+    .filter-toggle-btn:hover, .filter-toggle-btn.open { background: rgba(89, 41, 167, 0.35); border-color: var(--accent-bright); }
+    .filter-panel {
+      display: none;
+      margin: -6px 0 22px;
+      padding: 18px 20px;
+      border-radius: 22px;
+      background: rgba(14, 14, 20, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .filter-panel.open { display: grid; }
+    .fp-group h4 { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 10px; }
+    .fp-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fp-pill {
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .fp-pill:hover { border-color: rgba(255, 255, 255, 0.4); }
+    .fp-pill.active { background: #5929A7; border-color: #7B4FC9; color: #fff; }
+    .fp-range { width: 100%; accent-color: #5929A7; cursor: pointer; }
+    @media (max-width: 900px) { .filter-panel { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .filter-panel { grid-template-columns: 1fr; } }
+    .chip { padding: 9px 17px; border-radius: 999px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.90); cursor: pointer; border: none; transition: transform .15s; }
+    .chip:hover { transform: translateY(-1px); }
+    .chip.active { background: linear-gradient(135deg, #5929A7, #3B1577); color: #fff; }
+
+    /* Product Grid 3:4 */
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .p-card { border-radius: 26px; padding: 12px; display: flex; flex-direction: column; gap: 10px; transition: transform .28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .28s ease, background .28s ease; }
+    .p-card:hover {
+      transform: translateY(-10px);
+      background: linear-gradient(135deg, rgba(89, 41, 167, 0.24), rgba(59, 21, 119, 0.14));
+      box-shadow:
+        0 24px 52px rgba(0, 0, 0, 0.55),
+        0 0 36px rgba(89, 41, 167, 0.52),
+        0 0 0 1px rgba(123, 79, 201, 0.55);
+    }
+    .p-img-wrap { position: relative; border-radius: 18px; overflow: hidden; background: #1B0044; aspect-ratio: 3/4; cursor: pointer; }
+    .p-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .p-badges { position: absolute; top: 10px; left: 10px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; z-index: 2; }
+    .p-badge { width: 68px; height: 24px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; background: #dc2626; color: #fff; font-size: 11px; font-weight: 800; padding: 0; border-radius: 999px; box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4); }
+    .p-badge-new { background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 4px 14px rgba(34, 197, 94, 0.48); letter-spacing: 0.04em; text-transform: uppercase; }
+    .p-badge-hot { display: inline-flex; align-items: center; gap: 4px; background: linear-gradient(135deg, #fb923c 0%, #ef4444 55%, #dc2626 100%); box-shadow: 0 0 18px rgba(249, 115, 22, 0.72), 0 4px 14px rgba(220, 38, 38, 0.55); border: 1px solid rgba(254, 215, 170, 0.45); letter-spacing: 0.03em; }
+    .p-pre { position: absolute; bottom: 10px; left: 10px; background: rgba(8,1,18,0.78); border: 1px solid rgba(255,255,255,0.22); color: #ffffff; font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .p-fav { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); background: rgba(8,1,18,0.68); color: #fff; cursor: pointer; font-size: 15px; }
+    .p-fav.liked { color: #7B4FC9; }
+    .p-meta { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--accent-bright); font-weight: 700; text-transform: uppercase; }
+    .colors { display: flex; gap: 6px; }
+    .c-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.35); cursor: pointer; }
+    .c-dot.active { border-color: #7B4FC9; box-shadow: 0 0 0 2px rgba(123, 79, 201, 0.35); transform: scale(1.15); }
+    .p-title { font-size: 15px; font-weight: 700; line-height: 1.3; cursor: pointer; }
+    .p-rating { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); }
+    .p-rating .star { color: #facc15; font-size: 13px; }
+    .p-rating .star.empty { color: rgba(255,255,255,0.28); }
+    .p-rating b { color: #fff; font-weight: 700; }
+    .p-price { display: flex; align-items: baseline; gap: 8px; }
+    .p-price .new { font-size: 18px; font-weight: 900; color: #fff; }
+    .p-price .old { font-size: 13px; color: rgba(255,255,255,0.42); text-decoration: line-through; }
+    .p-buy { width: 100%; padding: 11px; border-radius: 14px; border: none; background: linear-gradient(135deg, #5929A7, #5929A7); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; transition: filter .15s; }
+    .p-buy:hover { filter: brightness(1.14); }
+
+    /* Trust & News & Partner */
+    .trust-grid, .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .trust-grid { margin-top: 42px; }
+    .trust-card { border-radius: 24px; padding: 20px; }
+    .trust-card h3 { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+    .trust-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .news-card { border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; transition: transform .2s; cursor: pointer; }
+    .news-card:hover { transform: translateY(-4px); }
+    .news-cover { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; background: #1B0044; }
+    .news-body { padding: 18px 20px 22px; }
+    .news-body h3 { font-size: 17px; font-weight: 800; margin-bottom: 8px; line-height: 1.3; }
+    .news-body p { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+    .news-date { font-size: 11px; color: var(--accent-bright); font-weight: 700; margin-bottom: 6px; display: block; }
+
+    .partner-cta { margin-top: 32px; border-radius: 28px; padding: 28px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .partner-cta h2 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+    .partner-cta p { font-size: 14px; color: var(--muted); }
+
+    footer { margin: 44px 0 32px; border-radius: 28px; padding: 28px 32px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 24px; font-size: 13px; color: var(--muted); }
+    footer h4 { color: #fff; font-size: 14px; margin-bottom: 10px; }
+    footer a { display: block; color: var(--muted); text-decoration: none; margin-bottom: 6px; }
+    footer a:hover { color: #fff; }
+
+    /* Overlays: Product Modal, Cart Drawer, Checkout Modal */
+    .backdrop { position: fixed; inset: 0; background: rgba(8,1,18,0.65); backdrop-filter: blur(6px); z-index: 190; opacity: 0; pointer-events: none; transition: opacity .22s; }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -48%) scale(0.96); width: 900px; max-width: calc(100vw - 32px); max-height: calc(100vh - 36px); overflow-y: auto; border-radius: 30px; padding: 26px; z-index: 210; opacity: 0; pointer-events: none; transition: all .22s ease; }
+    .modal.open { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
+    .modal-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 28px; align-items: start; }
+    .modal-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 20px; background: #1B0044; }
+    .btn-cta-white {
+      flex: 1;
+      background: #ffffff;
+      color: #09090b;
+      border: none;
+      padding: 15px 22px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition: transform .15s, background .15s, box-shadow .15s;
+      box-shadow: 0 8px 24px rgba(255, 255, 255, 0.14);
+    }
+    .btn-cta-white:hover {
+      background: #f4f4f5;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 30px rgba(255, 255, 255, 0.22);
+    }
+    .cta-row { display: flex; gap: 10px; align-items: center; margin: 16px 0 14px; }
+    .fav-square {
+      width: 50px; height: 50px; border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.06);
+      color: #fff; font-size: 20px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: background .15s, color .15s;
+    }
+    .fav-square:hover { background: rgba(255,255,255,0.14); }
+    .fav-square.liked { color: #ec4899; border-color: rgba(236,72,153,0.45); }
+    .status-dot {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11.5px; font-weight: 600; color: #a7f3d0;
+      background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.28);
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .pdp-acc { border-top: 1px solid rgba(255,255,255,0.12); padding: 11px 0; }
+    .pdp-acc summary {
+      list-style: none; cursor: pointer; font-size: 13px; font-weight: 700;
+      color: #fff; display: flex; justify-content: space-between; align-items: center;
+    }
+    .pdp-acc summary::after { content: '+'; font-size: 16px; color: var(--muted); }
+    .pdp-acc[open] summary::after { content: '−'; }
+    .pdp-acc p { margin-top: 8px; font-size: 13px; color: var(--muted); line-height: 1.55; }
+    .thumbs { display: flex; gap: 8px; margin-top: 10px; }
+    .thumb { width: 62px; height: 80px; object-fit: cover; border-radius: 10px; cursor: pointer; opacity: 0.55; border: 2px solid transparent; transition: opacity .15s, border-color .15s; }
+    .thumb.active, .thumb:hover { opacity: 1; border-color: #fff; }
+    .size-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 8px; margin: 8px 0 4px; }
+    .size-btn { padding: 10px 0; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.04); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; transition: all .15s; }
+    .size-btn:hover { border-color: rgba(255,255,255,0.45); }
+    .size-btn.active { background: #fff; color: #09090b; border-color: #fff; }
+    .trust-mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; font-size: 11px; color: var(--muted); }
+    .trust-mini div { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 9px; line-height: 1.35; }
+    .accordion { border-top: 1px solid rgba(255,255,255,0.12); margin-top: 12px; padding-top: 10px; font-size: 13px; color: var(--muted); }
+    .cross-sell { display: flex; gap: 10px; margin-top: 14px; }
+    .cross-item { flex: 1; display: flex; gap: 10px; align-items: center; background: rgba(255,255,255,0.05); border-radius: 14px; padding: 8px; cursor: pointer; }
+    .cross-item img { width: 42px; height: 54px; object-fit: cover; border-radius: 8px; }
+
+    .cart-drawer { position: fixed; top: 16px; right: 16px; bottom: 16px; width: 380px; max-width: calc(100vw - 32px); border-radius: 28px; padding: 22px; z-index: 220; display: flex; flex-direction: column; transform: translateX(120%); transition: transform .28s cubic-bezier(0.22, 1, 0.36, 1); background: rgba(14, 14, 20, 0.90) !important; }
+    .cart-drawer.open { transform: translateX(0); }
+    .cart-items { flex: 1; overflow-y: auto; margin: 16px 0; display: flex; flex-direction: column; gap: 10px; }
+    .cart-item { display: flex; gap: 12px; align-items: center; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); padding: 10px; border-radius: 16px; }
+    .cart-item img { width: 50px; height: 66px; object-fit: cover; border-radius: 10px; }
+    .form-input { width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06); color: #fff; font-size: 13px; margin-bottom: 10px; outline: none; }
+    .scroll-top-btn {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(8, 1, 18, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 150;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+      transition: opacity 0.25s ease, transform 0.25s ease, background 0.18s ease;
+    }
+    .scroll-top-btn.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .scroll-top-btn:hover { background: #5929A7; transform: translateY(-2px); }
+
+    /* High-Conversion Centered Registration Gift Modal */
+    .reg-nudge {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 460px;
+      max-width: calc(100vw - 32px);
+      padding: 26px 26px 24px;
+      border-radius: 28px;
+      background: rgba(14, 14, 22, 0.96);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 1.5px solid rgba(123, 79, 201, 0.65);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78), 0 0 48px rgba(89, 41, 167, 0.48);
+      z-index: 230;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      transform: translate(-50%, -46%) scale(0.95);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reg-nudge.show { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
+    .reg-nudge-close {
+      position: absolute; top: 14px; right: 14px;
+      width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.07); color: #fff; font-size: 14px; cursor: pointer;
+    }
+    .reg-nudge-close:hover { background: rgba(255,255,255,0.18); }
+    .reg-media-slot {
+      width: 100%;
+      height: 170px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 40%, rgba(89, 41, 167, 0.32), rgba(8, 1, 18, 0.85));
+      border: 1.5px dashed rgba(123, 79, 201, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .reg-nudge-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.4);
+    }
+    .reg-nudge h4 { font-size: 22px; font-weight: 900; line-height: 1.2; color: #fff; letter-spacing: -0.02em; }
+    .reg-nudge p { font-size: 14px; color: rgba(255,255,255,0.78); line-height: 1.5; max-width: 360px; }
+    .reg-nudge-cta {
+      width: 100%;
+      padding: 15px 22px;
+      border-radius: 15px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: linear-gradient(135deg, #5929A7 0%, #3B1577 55%, #7B4FC9 100%);
+      color: #fff;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(89, 41, 167, 0.55), inset 0 1px 0 rgba(255,255,255,0.28);
+      transition: filter 0.15s, transform 0.15s;
+    }
+    .reg-nudge-cta:hover { filter: brightness(1.12); transform: translateY(-2px); }
+
+    /* Auth Modal (Why Not? Login) */
+    .auth-modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -48%) scale(0.95);
+      width: 420px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 36px);
+      overflow-y: auto;
+      padding: 28px 28px 24px;
+      border-radius: 26px;
+      background: rgba(14, 10, 22, 0.96);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
+      z-index: 240;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .auth-modal.open { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
+    .auth-logo { width: 62px; height: 62px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 12px; border: 2px solid rgba(123, 79, 201, 0.55); }
+    .auth-title { text-align: center; font-size: 20px; font-weight: 800; margin-bottom: 18px; }
+    .auth-google {
+      width: 100%; height: 46px; border-radius: 12px; border: none; background: #fff; color: #1f2937;
+      font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px;
+      cursor: pointer; transition: filter .15s;
+    }
+    .auth-google:hover { filter: brightness(0.95); }
+    .auth-divider { display: flex; align-items: center; gap: 12px; margin: 18px 0; color: rgba(255,255,255,0.55); font-size: 13px; }
+    .auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.14); }
+    .auth-label-row { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: rgba(255,255,255,0.85); margin-bottom: 6px; }
+    .auth-input {
+      width: 100%; height: 44px; padding: 0 14px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.04);
+      color: #fff; font-size: 14px; outline: none; margin-bottom: 14px;
+    }
+    .auth-input:focus { border-color: #7B4FC9; }
+    .auth-row { display: flex; align-items: center; justify-content: space-between; font-size: 13px; margin: -4px 0 18px; }
+    .auth-row label { display: inline-flex; align-items: center; gap: 7px; color: rgba(255,255,255,0.8); cursor: pointer; }
+    .auth-row a { color: rgba(255,255,255,0.75); text-decoration: none; }
+    .auth-row a:hover { color: #fff; text-decoration: underline; }
+    .auth-submit {
+      width: 100%; height: 46px; border-radius: 999px; border: none;
+      background: linear-gradient(135deg, #5929A7, #3B1577); color: #fff;
+      font-size: 15px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 10px 26px rgba(89, 41, 167, 0.45);
+    }
+    .auth-submit:hover { filter: brightness(1.1); }
+    .auth-secondary {
+      width: 100%; height: 46px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.08); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    .auth-secondary:hover { background: rgba(255,255,255,0.14); }
+    .artist-toast {
+      position: fixed;
+      top: 86px;
+      left: 50%;
+      transform: translate(-50%, -14px);
+      padding: 13px 22px;
+      border-radius: 999px;
+      background: rgba(14, 10, 22, 0.94);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(123, 79, 201, 0.65);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), 0 0 24px rgba(89, 41, 167, 0.45);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      z-index: 260;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease, transform .25s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+    .artist-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 1024px) {
+      .hero, .modal-grid { grid-template-columns: 1fr; }
+      .hero-visual { order: -1; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .creators { grid-template-columns: repeat(3, 1fr); }
+      .collections-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .trust-grid, .news-grid, footer { grid-template-columns: 1fr; }
+      .partner-cta { flex-direction: column; align-items: stretch; }
+      .partner-cta .btn-primary { align-self: flex-end; }
+    }
+  </style>
+</head>
+<body>
+  <!-- SVG Filter for Apple Liquid Glass МАРК 3 (Clear Crystal Glass) -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="clear-crystal-filter" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1">
+        <feImage id="map-crystal" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="dispMap" />
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="0.19" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="bg-glass-layer" aria-hidden="true">
+    <img class="bg-shape bg-s1" src="assets/bg_glass_1.png" alt="" />
+    <img class="bg-shape bg-s2" src="assets/bg_glass_2.png" alt="" />
+    <img class="bg-shape bg-s3" src="assets/bg_glass_3.png" alt="" />
+    <img class="bg-shape bg-s4" src="assets/bg_glass_4.png" alt="" />
+    <img class="bg-shape bg-s5" src="assets/bg_glass_5.png" alt="" />
+  </div>
+
+  <header>
+    <nav class="nav-bar glass-overlay">
+      <a href="#" class="brand"><img src="assets/logo.png" alt="Why Not?" /><span>Why Not?</span></a>
+      <ul class="nav-links">
+        <li><a href="#catalog">Каталог</a></li>
+        <li><a href="#collections">Колекції</a></li>
+        <li><a href="#news">Новини</a></li>
+        <li><a href="#partner">Партнерам</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="search-box" onclick="event.stopPropagation()">
+          <input id="searchInput" type="text" placeholder="Пошук мерчу або гурту..." autocomplete="off" />
+          <button type="button" style="background:none;border:none;padding:0;display:inline-flex;align-items:center;cursor:pointer;color:rgba(255,255,255,0.75);" title="Пошук" onclick="document.getElementById('searchInput').focus();document.getElementById('catalog').scrollIntoView({behavior:'smooth'});">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.65" y2="16.65"></line></svg>
+          </button>
+          <div class="search-suggest" id="searchSuggest"></div>
+        </div>
+        <button class="icon-btn icon-btn-heart" id="favBtn" title="Обране">♡<span class="corner-badge" id="favCount">0</span></button>
+        <div class="profile-wrap">
+          <button class="icon-btn icon-btn-sq" id="profileBtn" title="Профіль / Увійти" aria-label="Увійти">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span class="corner-dot" title="Є нове сповіщення"></span>
+          </button>
+          <div class="profile-menu glass-overlay" id="profileMenu">
+            <a href="#" onclick="alert('Форма входу / реєстрації');return false;">🔑 Вхід / Реєстрація</a>
+            <a href="#" onclick="alert('Перехід до кабінету творця');return false;">🎸 Кабінет творця</a>
+            <a href="#" onclick="alert('Історія моїх замовлень');return false;">📦 Мої замовлення</a>
+          </div>
+        </div>
+        <button class="icon-btn icon-btn-sq" id="cartBtn" title="Кошик" aria-label="Кошик">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span class="corner-badge" id="cartCount">0</span>
+        </button>
+        <button class="icon-btn" id="langBtn" onclick="this.textContent=this.textContent==='UA'?'EN':'UA'">UA</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Auto-playing 5-Slide Partner Banner Carousel -->
+    <section class="banner-carousel" id="heroBanner" aria-label="Промо-банери Why Not?">
+      <div class="banner-slides" id="bannerSlides">
+        <a href="#catalog" class="banner-slide" onclick="document.querySelector('[data-creator=Страхи]').click();">
+          <picture><source media="(max-width: 768px)" srcset="assets/muzika_mobile.jpg" /><img src="assets/muzika_desktop.jpg" alt="MUZIKA × Why Not? — Слайд 1" /></picture>
+        </a>
+        <a href="#catalog" class="banner-slide" onclick="document.querySelector('[data-creator=Страхи]').click();">
+          <picture><source media="(max-width: 768px)" srcset="assets/muzika_mobile.jpg" /><img src="assets/muzika_desktop.jpg" alt="MUZIKA × Why Not? — Слайд 2" /></picture>
+        </a>
+        <a href="#catalog" class="banner-slide" onclick="document.querySelector('[data-creator=\'Тетяна Жила\']').click();">
+          <picture><source media="(max-width: 768px)" srcset="assets/muzika_mobile.jpg" /><img src="assets/muzika_desktop.jpg" alt="MUZIKA × Why Not? — Слайд 3" /></picture>
+        </a>
+        <a href="#catalog" class="banner-slide" onclick="document.querySelector('[data-creator=\'Морська хвороба\']').click();">
+          <picture><source media="(max-width: 768px)" srcset="assets/muzika_mobile.jpg" /><img src="assets/muzika_desktop.jpg" alt="MUZIKA × Why Not? — Слайд 4" /></picture>
+        </a>
+        <a href="#partner" class="banner-slide">
+          <picture><source media="(max-width: 768px)" srcset="assets/muzika_mobile.jpg" /><img src="assets/muzika_desktop.jpg" alt="MUZIKA × Why Not? — Слайд 5" /></picture>
+        </a>
+      </div>
+      <button class="banner-arrow banner-prev" onclick="moveBanner(-1)" aria-label="Попередній банер">‹</button>
+      <button class="banner-arrow banner-next" onclick="moveBanner(1)" aria-label="Наступний банер">›</button>
+      <div class="carousel-dots banner-dots-in" id="bannerDots">
+        <button class="c-indicator active" onclick="goToBanner(0)" aria-label="Слайд 1"></button>
+        <button class="c-indicator" onclick="goToBanner(1)" aria-label="Слайд 2"></button>
+        <button class="c-indicator" onclick="goToBanner(2)" aria-label="Слайд 3"></button>
+        <button class="c-indicator" onclick="goToBanner(3)" aria-label="Слайд 4"></button>
+        <button class="c-indicator" onclick="goToBanner(4)" aria-label="Слайд 5"></button>
+      </div>
+      <div class="banner-timer-track"><div class="banner-timer-fill" id="bannerTimerFill"></div></div>
+    </section>
+
+    <!-- Priority #1: Hero with clear offer, live merch & 2 CTAs -->
+    <section class="hero">
+      <div>
+        <h1>ОФІЦІЙНИЙ МЕРЧ УКРАЇНСЬКИХ ТВОРЦІВ</h1>
+        <p>Лімітовані дропи музикантів, блогерів та дизайнерів • 50%+ прибутку йде автору. Виготовляємо індивідуально під замовлення.</p>
+        <div class="hero-ctas">
+          <a href="#creators" class="btn-primary">Обрати свого творця</a>
+          <a href="#catalog" class="btn-glass glass">Весь мерч</a>
+        </div>
+      </div>
+      <div class="hero-visual glass">
+        <div class="hero-team-slot">
+          <div style="font-size:34px;line-height:1;">📸</div>
+          <div class="hts-title">Команда та люди Why Not?</div>
+          <div class="hts-sub">Місце під живе фото команди проєкту, музикантів та творців</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Priority #2: Creators Square Avatar Carousel -->
+    <div class="sec-head" id="creators">
+      <div>
+        <h2>Популярні гурти та творці</h2>
+        <span class="sec-sub">Обери, кого саме шукаєш: музикантів чи творців</span>
+      </div>
+      <div class="sec-controls">
+        <div class="role-switch" id="roleSwitch" aria-label="Фільтр: музиканти або творці">
+          <span class="role-slider" id="roleSlider"></span>
+          <button class="role-btn active" data-role="all" onclick="setRole('all', false)">Усі</button>
+          <button class="role-btn" data-role="musician" onclick="setRole('musician', false)">Музиканти</button>
+          <button class="role-btn" data-role="creator" onclick="setRole('creator', false)">Творці</button>
+        </div>
+        <div class="scroll-arrows">
+          <button class="scroll-btn" onclick="scrollTrack('creatorsTrack', -240)" aria-label="Ліворуч">‹</button>
+          <button class="scroll-btn" onclick="scrollTrack('creatorsTrack', 240)" aria-label="Праворуч">›</button>
+        </div>
+      </div>
+    </div>
+    <div class="creators" id="creatorsTrack">
+      <div class="creator-card glass" data-creator="Страхи" data-role="musician">
+        <img class="creator-avatar" src="assets/hoodie_black.webp" alt="Страхи" />
+        <div class="creator-name">Страхи</div>
+        <div class="creator-sub">Гурт · 3 товари</div>
+      </div>
+      <div class="creator-card glass" data-creator="Тетяна Жила" data-role="creator">
+        <img class="creator-avatar" src="assets/tshirt_white.jpg" alt="Тетяна Жила" />
+        <div class="creator-name">Тетяна Жила</div>
+        <div class="creator-sub">Творець · 2 товари</div>
+      </div>
+      <div class="creator-card glass" data-creator="Морська хвороба" data-role="musician">
+        <img class="creator-avatar" src="assets/barvy.webp" alt="Морська хвороба" />
+        <div class="creator-name">Морська хвороба</div>
+        <div class="creator-sub">Гурт · 6 товарів</div>
+      </div>
+      <div class="creator-card glass" data-creator="Несучасний" data-role="creator">
+        <img class="creator-avatar" src="assets/hoodie_white.jpg" alt="Несучасний" />
+        <div class="creator-name">Несучасний</div>
+        <div class="creator-sub">Творець · Топ продажів</div>
+      </div>
+      <div class="creator-card glass" data-creator="ENNDYOFF" data-role="musician">
+        <img class="creator-avatar" src="assets/tshirt_black.webp" alt="ENNDYOFF" />
+        <div class="creator-name">ENNDYOFF</div>
+        <div class="creator-sub">Музикант · Новий дроп</div>
+      </div>
+      <div class="creator-card glass" data-creator="all" data-role="musician">
+        <img class="creator-avatar" src="assets/hoodie_black_2.webp" alt="ДК Енергетик" />
+        <div class="creator-name">ДК Енергетик</div>
+        <div class="creator-sub">Гурт · Постпанк</div>
+      </div>
+      <div class="creator-card glass" data-creator="all" data-role="musician">
+        <img class="creator-avatar" src="assets/tshirt_black.webp" alt="Хейтспіч" />
+        <div class="creator-name">Хейтспіч</div>
+        <div class="creator-sub">Гурт · Лімітований дроп</div>
+      </div>
+      <div class="creator-card glass" data-creator="all" data-role="creator">
+        <img class="creator-avatar" src="assets/hoodie_white_2.jpg" alt="KULTURA" />
+        <div class="creator-name">KULTURA</div>
+        <div class="creator-sub">Творець · Ілюстрація</div>
+      </div>
+      <div class="creator-card glass" data-creator="all" data-role="creator">
+        <img class="creator-avatar" src="assets/barvy.webp" alt="MOVA Studio" />
+        <div class="creator-name">MOVA Studio</div>
+        <div class="creator-sub">Творець · Арт-мерч</div>
+      </div>
+    </div>
+    <div class="carousel-dots" id="creatorsDots">
+      <button class="c-indicator" onclick="jumpTrack('creatorsTrack', 0)" aria-label="Початок"></button>
+      <button class="c-indicator" onclick="jumpTrack('creatorsTrack', 0.25)" aria-label="2"></button>
+      <button class="c-indicator active" onclick="jumpTrack('creatorsTrack', 0.5)" aria-label="Середина"></button>
+      <button class="c-indicator" onclick="jumpTrack('creatorsTrack', 0.75)" aria-label="4"></button>
+      <button class="c-indicator" onclick="jumpTrack('creatorsTrack', 1)" aria-label="Кінець"></button>
+    </div>
+
+    <!-- Collections Section -->
+    <div class="sec-head" id="collections">
+      <div>
+        <h2>Колекції товарів</h2>
+        <span class="sec-sub">Тематичні дропи від українських творців</span>
+      </div>
+      <div class="scroll-arrows">
+        <button class="scroll-btn" onclick="scrollTrack('collectionsTrack', -260)" aria-label="Ліворуч">‹</button>
+        <button class="scroll-btn" onclick="scrollTrack('collectionsTrack', 260)" aria-label="Праворуч">›</button>
+      </div>
+    </div>
+    <section class="collections-grid" id="collectionsTrack">
+      <div class="col-card" onclick="selectCollection('Страхи')">
+        <img src="assets/hoodie_black.webp" alt="Колекція Страхи" />
+        <span class="col-tag">Колекція · 3 позиції</span>
+        <h3>Страхи — Black &amp; White Drop</h3>
+        <p>Худі та футболки у двох кольорах зі знижкою -15%</p>
+      </div>
+      <div class="col-card" onclick="selectCollection('Тетяна Жила')">
+        <img src="assets/tshirt_white.jpg" alt="Колекція Тетяна Жила" />
+        <span class="col-tag">Колекція · 4 позиції</span>
+        <h3>Тетяна Жила — Авторський мерч</h3>
+        <p>Худі, футболки, стікери А5 та значки</p>
+      </div>
+      <div class="col-card" onclick="selectCollection('Морська хвороба')">
+        <img src="assets/barvy.webp" alt="Колекція Морська хвороба" />
+        <span class="col-tag">Колекція · 6 позицій</span>
+        <h3>Морська хвороба — Нова хвиля</h3>
+        <p>Футболки, чашка «Хворобчик» та постери А3</p>
+      </div>
+      <div class="col-card" onclick="selectCollection('Несучасний')">
+        <img src="assets/hoodie_white.jpg" alt="Колекція Несучасний" />
+        <span class="col-tag">Колекція · Новинка</span>
+        <h3>Несучасний — Streetwear</h3>
+        <p>Оверсайз худі та мінімалістичні принти</p>
+      </div>
+      <div class="col-card" onclick="selectCollection('ENNDYOFF')">
+        <img src="assets/tshirt_black.webp" alt="Колекція ENNDYOFF" />
+        <span class="col-tag">Колекція · Ліміт</span>
+        <h3>ENNDYOFF — Dark Edition</h3>
+        <p>Лімітований дроп футболок та аксесуарів</p>
+      </div>
+    </section>
+    <div class="carousel-dots" id="collectionsDots">
+      <button class="c-indicator" onclick="jumpTrack('collectionsTrack', 0)" aria-label="Початок"></button>
+      <button class="c-indicator" onclick="jumpTrack('collectionsTrack', 0.25)" aria-label="2"></button>
+      <button class="c-indicator active" onclick="jumpTrack('collectionsTrack', 0.5)" aria-label="Середина"></button>
+      <button class="c-indicator" onclick="jumpTrack('collectionsTrack', 0.75)" aria-label="4"></button>
+      <button class="c-indicator" onclick="jumpTrack('collectionsTrack', 1)" aria-label="Кінець"></button>
+    </div>
+
+    <div class="filters-bar" id="catalog">
+      <div class="filters">
+        <div class="sort-wrap" id="catWrap">
+          <button class="sort-trigger" style="background:linear-gradient(135deg,#5929A7,#3B1577);border-color:rgba(123,79,201,0.6);" onclick="event.stopPropagation();document.getElementById('catWrap').classList.toggle('open');document.getElementById('sortWrap').classList.remove('open');">
+            <span id="catLabel">Всі товари</span>
+            <span class="sort-chev">‹</span>
+          </button>
+          <div class="sort-menu" id="catMenu" style="left:0;right:auto;">
+            <button class="sort-opt active" onclick="selectCat('all','Всі товари',this)">Всі товари</button>
+            <button class="sort-opt" onclick="selectCat('Футболки','Футболки',this)">Футболки</button>
+            <button class="sort-opt" onclick="selectCat('Худі','Худі',this)">Худі</button>
+            <button class="sort-opt" onclick="selectCat('Чашки','Чашки',this)">Чашки</button>
+            <button class="sort-opt" onclick="selectCat('Значки','Значки',this)">Значки</button>
+            <button class="sort-opt" onclick="selectCat('Патчі','Патчі',this)">Патчі</button>
+            <button class="sort-opt" onclick="selectCat('Постери','Постери',this)">Постери</button>
+            <button class="sort-opt" onclick="selectCat('Стікери','Стікери',this)">Стікери</button>
+          </div>
+        </div>
+        <button class="chip glass" data-cat="Футболки">Футболки</button>
+        <button class="chip glass" data-cat="Худі">Худі</button>
+      </div>
+      <div class="filter-controls">
+        <button class="filter-toggle-btn" id="filterToggleBtn" onclick="toggleFilterPanel()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="8" y1="12" x2="16" y2="12"></line><line x1="11" y1="18" x2="13" y2="18"></line></svg>
+          Фільтри
+          <span class="corner-badge" id="filterBadge">0</span>
+        </button>
+        <div class="sort-wrap" id="sortWrap">
+          <button class="sort-trigger" id="sortTrigger" onclick="event.stopPropagation();document.getElementById('sortWrap').classList.toggle('open');">
+            <span id="sortLabel">Рекомендовані</span>
+            <span class="sort-chev">‹</span>
+          </button>
+          <div class="sort-menu" id="sortMenu">
+            <button class="sort-opt active" onclick="selectSort('featured','Рекомендовані',this)">Рекомендовані</button>
+            <button class="sort-opt" onclick="selectSort('price-asc','Ціна: від низької до високої',this)">Ціна: від низької до високої</button>
+            <button class="sort-opt" onclick="selectSort('price-desc','Ціна: від високої до низької',this)">Ціна: від високої до низької</button>
+            <button class="sort-opt" onclick="selectSort('rating','За рейтингом',this)">За рейтингом</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="filter-panel" id="filterPanel">
+      <div class="fp-group">
+        <h4>Колір</h4>
+        <div class="fp-pills" id="fpColors">
+          <button class="fp-pill active" onclick="setExtraFilter('color','all',this)">Усі</button>
+          <button class="fp-pill" onclick="setExtraFilter('color','Чорний',this)">Чорний</button>
+          <button class="fp-pill" onclick="setExtraFilter('color','Білий',this)">Білий</button>
+        </div>
+      </div>
+      <div class="fp-group">
+        <h4>Розмір</h4>
+        <div class="fp-pills" id="fpSizes">
+          <button class="fp-pill active" onclick="setExtraFilter('size','all',this)">Усі</button>
+          <button class="fp-pill" onclick="setExtraFilter('size','S',this)">S</button>
+          <button class="fp-pill" onclick="setExtraFilter('size','M',this)">M</button>
+          <button class="fp-pill" onclick="setExtraFilter('size','L',this)">L</button>
+          <button class="fp-pill" onclick="setExtraFilter('size','XL',this)">XL</button>
+          <button class="fp-pill" onclick="setExtraFilter('size','2XL',this)">2XL</button>
+          <button class="fp-pill" onclick="setExtraFilter('size','3XL',this)">3XL</button>
+        </div>
+      </div>
+      <div class="fp-group">
+        <h4>Статус</h4>
+        <div class="fp-pills" id="fpStatus">
+          <button class="fp-pill active" onclick="setExtraFilter('status','all',this)">Усі</button>
+          <button class="fp-pill" onclick="setExtraFilter('status','hot',this)">Hot</button>
+          <button class="fp-pill" onclick="setExtraFilter('status','new',this)">New</button>
+          <button class="fp-pill" onclick="setExtraFilter('status','sale',this)">Зі знижкою</button>
+        </div>
+      </div>
+      <div class="fp-group">
+        <h4>Ціна до: <span id="fpPriceVal" style="color:#fff;">2000 грн</span></h4>
+        <input type="range" class="fp-range" id="fpPriceRange" min="600" max="2000" step="50" value="2000" oninput="filterMaxPrice=Number(this.value);document.getElementById('fpPriceVal').textContent=this.value+' грн';updateFilterBadge();renderGrid();" />
+        <button class="fp-pill" style="margin-top:10px;width:100%;" onclick="resetExtraFilters()">Скинути фільтри</button>
+      </div>
+    </div>
+
+    <!-- Product Grid (3:4 unified cards) -->
+    <section class="grid" id="productGrid"></section>
+
+    <!-- Preserved Existing Section: Новини тижня (Larger cards with cover images) -->
+    <div class="sec-head" id="news">
+      <h2>Новини тижня</h2>
+      <span class="sec-sub">Анонси дропів та концертів</span>
+    </div>
+    <section class="news-grid">
+      <article class="news-card glass">
+        <img class="news-cover" src="assets/muzika_desktop.jpg" alt="Білий дроп Страхи" />
+        <div class="news-body">
+          <span class="news-date">20.12.2026</span>
+          <h3>Білий дроп гурту «Страхи» вже на сайті</h3>
+          <p>Худі та фірмова футболка «Страхи» тепер доступні одразу у двох кольорах — чорному та білому зі знижкою -15%.</p>
+        </div>
+      </article>
+      <article class="news-card glass">
+        <img class="news-cover" src="assets/hoodie_white.jpg" alt="Оновлення цін" />
+        <div class="news-body">
+          <span class="news-date">18.12.2026</span>
+          <h3>Оновлення цін для Тетяни Жили та Морської Хвороби</h3>
+          <p>Святкові знижки -15% на лімітований мерч, футболки, чашки та постери А3.</p>
+        </div>
+      </article>
+      <article class="news-card glass">
+        <img class="news-cover" src="assets/barvy.webp" alt="Партнерська програма" />
+        <div class="news-body">
+          <span class="news-date">12.12.2026</span>
+          <h3>Партнерська програма для нових гуртів</h3>
+          <p>Запускай свій мерч без вкладень у виробництво — прогресивна шкала до 70% прибутку.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Partner CTA -->
+    <section class="partner-cta glass" id="partner">
+      <div>
+        <h2>Стати партнером Why Not?</h2>
+        <p>Стань нашим партнером як музикант або творець без жодних вкладень на старті. Отримай безкоштовно базову сторінку, 1 дизайн та можливість завантажити до 10 товарів трьох видів — і зростай та заробляй на власній творчості разом із проєктом.</p>
+      </div>
+      <a href="https://seller.why-not.com.ua/become-partner" target="_blank" class="btn-primary" style="flex-shrink:0;">Подати заявку</a>
+    </section>
+
+    <footer class="glass">
+      <div>
+        <div class="brand" style="margin-bottom:10px;"><img src="assets/logo.png" alt="Why Not?" /><span>Why Not?</span></div>
+        <p>© 2025–2026 «Why not?». Офіційний мерч українських творців.</p>
+      </div>
+      <div><h4>Довідка</h4><a href="#">Поширені запитання</a><a href="#">Про компанію</a><a href="#">Договір оферти</a></div>
+      <div><h4>Співпраця</h4><a href="#">Продавайте з Why not?</a><a href="#">Наші партнери</a></div>
+      <div><h4>Зв’язок</h4><a href="mailto:official@why-not.com.ua">official@why-not.com.ua</a><a href="tel:+380937418695">+38 (093) 741-86-95</a></div>
+    </footer>
+  </main>
+
+  <!-- Shared Backdrop -->
+  <div class="reg-nudge" id="regNudge" role="dialog" aria-label="Подарунок за реєстрацію">
+    <button class="reg-nudge-close" onclick="document.getElementById('regNudge').classList.remove('show')" aria-label="Закрити">✕</button>
+    <div class="reg-media-slot">
+      <div style="font-size:44px;line-height:1;">🦝</div>
+      <div><b style="color:#fff;">Місце під зображення / єнотика</b><br/>PNG або мем-ілюстрація подарунка</div>
+    </div>
+    <span class="reg-nudge-badge">Подарунок за вхід · 0 грн</span>
+    <h4>Фірмовий стікерпак безкоштовно</h4>
+    <p>Зареєструйся за 10 секунд — <b>Стікерпак Why Not?</b> одразу з’явиться у твоєму кошику безкоштовно!</p>
+    <button class="reg-nudge-cta" onclick="claimGiftSticker()">Зареєструватись і забрати стікерпак</button>
+  </div>
+  <button class="scroll-top-btn" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Повернутись нагору" aria-label="Повернутись нагору"><span style="display:inline-block;transform:rotate(90deg);font-size:24px;line-height:1;">‹</span></button>
+  <div class="auth-modal" id="authModal" role="dialog" aria-modal="true" aria-label="Увійти">
+    <button class="reg-nudge-close" onclick="closeAll()" aria-label="Закрити">✕</button>
+    <img src="assets/logo.png" alt="Why Not?" class="auth-logo" />
+    <h3 class="auth-title">Увійти</h3>
+    <button class="auth-google" onclick="loginUser('google@why-not.com.ua')">
+      <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.7 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.6c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.6-5.2 3.6-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.9-2.1-6.8-5H1.2v3.1C3.2 21.3 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.2c-.2-.7-.4-1.5-.4-2.2s.1-1.5.4-2.2V6.7H1.2C.4 8.3 0 10.1 0 12s.4 3.7 1.2 5.3l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.5-3.5C18 1.1 15.2 0 12 0 7.3 0 3.2 2.7 1.2 6.7l4 3.1c.9-2.9 3.6-5 6.8-5z"/></svg>
+      Увійти через Google
+    </button>
+    <div class="auth-divider">або</div>
+    <div class="auth-label-row"><label for="authEmail">Електронна пошта</label></div>
+    <input class="auth-input" id="authEmail" type="email" placeholder="name@example.com" />
+    <div class="auth-label-row">
+      <label for="authPass">Пароль</label>
+      <button type="button" style="background:none;border:none;color:rgba(255,255,255,0.75);font-size:12.5px;cursor:pointer;" onclick="const p=document.getElementById('authPass');p.type=p.type==='password'?'text':'password';this.textContent=p.type==='password'?'👁 Показати':'🙈 Сховати';">👁 Показати</button>
+    </div>
+    <input class="auth-input" id="authPass" type="password" placeholder="••••••••" />
+    <div class="auth-row">
+      <label><input type="checkbox" checked style="accent-color:#5929A7;" /> Запам’ятати</label>
+      <a href="#" onclick="alert('Відновлення пароля надіслано на пошту');return false;">Забули свій пароль?</a>
+    </div>
+    <button class="auth-submit" onclick="loginUser()">Увійти</button>
+    <div class="auth-divider" style="margin:18px 0 10px;"></div>
+    <div style="text-align:center;font-size:13px;color:rgba(255,255,255,0.72);margin-bottom:12px;">Ще немає аккаунта?</div>
+    <button class="auth-secondary" onclick="closeAll();claimGiftSticker();">Зареєструватися</button>
+  </div>
+  <div class="artist-toast" id="artistToast" role="status" aria-live="polite"></div>
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Priority #3: Competitor-Grade Product Detail Modal (Represent / Impericon / EMP order) -->
+  <div class="modal glass-overlay" id="productModal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span id="mCreator" style="font-size:12px;font-weight:700;color:var(--muted);"></span>
+        <span class="status-dot">● Передзамовлення · 7–14 днів</span>
+      </div>
+      <button class="icon-btn" onclick="closeAll()">✕</button>
+    </div>
+    <div class="modal-grid">
+      <div>
+        <img id="mImg" class="modal-img" src="" alt="" />
+        <div class="thumbs" id="mThumbs"></div>
+      </div>
+      <div>
+        <h2 id="mTitle" style="font-size:26px;font-weight:900;letter-spacing:-0.02em;margin-bottom:8px;"></h2>
+        <div class="p-price" style="margin-bottom:18px;">
+          <span class="new" id="mPrice" style="font-size:24px;"></span>
+          <span class="old" id="mOldPrice" style="font-size:15px;"></span>
+          <span class="p-badge" style="position:static;">-15%</span>
+        </div>
+
+        <div style="font-size:12px;color:var(--muted);margin-bottom:7px;">Колір: <b id="mColorName" style="color:#fff;"></b></div>
+        <div class="colors" id="mColors" style="margin-bottom:16px;"></div>
+
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);">
+          <span>Розмір:</span>
+          <a href="#" style="color:#fff;text-decoration:underline;opacity:0.8;" onclick="alert('Таблиця розмірів Fruit of the Loom (S–3XL): S (48×69), M (53×72), L (56×74), XL (61×76), 2XL (66×78)');return false;">Таблиця розмірів</a>
+        </div>
+        <div class="size-row" id="mSizes"></div>
+
+        <div class="cta-row">
+          <button class="btn-cta-white" id="mBuyBtn">Додати в кошик</button>
+          <button class="fav-square" id="mFavBtn" title="В обране">♡</button>
+        </div>
+
+        <div class="trust-mini">
+          <div>⚡ <b>Друк під замовлення</b><br/>7–14 роб. днів</div>
+          <div>💳 <b>Monobank / НП</b><br/>онлайн чи при отриманні</div>
+          <div>🛡️ <b>Повернення</b><br/>14 днів без питань</div>
+        </div>
+
+        <details class="pdp-acc" open>
+          <summary>Опис товару</summary>
+          <p id="mDesc"></p>
+        </details>
+        <details class="pdp-acc">
+          <summary>Характеристики та догляд</summary>
+          <p>100% бавовна · Стійкий ДТФ-принт · Унісекс-крій · Прання до 30 °C навиворіт · Виробник: Why Not?</p>
+        </details>
+        <details class="pdp-acc">
+          <summary>Доставка та оплата</summary>
+          <p>Доставка Новою Поштою по всій Україні (відділення або поштомат). Оплата карткою Monobank або післяплата.</p>
+        </details>
+
+        <div style="margin-top:14px;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;">Доповни образ</div>
+        <div class="cross-sell" id="mCross"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-out Cart Drawer + 1-Step Checkout -->
+  <aside class="cart-drawer glass-overlay" id="cartDrawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="font-size:18px;font-weight:800;">Кошик</h3>
+      <button class="icon-btn" onclick="closeAll()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div id="checkoutForm" style="display:none;margin-bottom:12px;">
+      <input class="form-input" placeholder="ПІБ отримувача" />
+      <input class="form-input" placeholder="Телефон (+380...)" />
+      <input class="form-input" placeholder="Місто та відділення Нової Пошти" />
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.14);padding-top:14px;">
+      <div id="cartGiftGate" style="display:none;background:rgba(249,115,22,0.14);border:1px solid rgba(249,115,22,0.45);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:12px;color:#fed7aa;line-height:1.4;"></div>
+      <div id="cartRecsBox" style="margin-bottom:12px;">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);margin-bottom:7px;">Додайте до замовлення</div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <div style="display:flex;align-items:center;gap:9px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);border-radius:12px;padding:7px 9px;">
+            <img src="assets/tshirt_white.jpg" alt="" style="width:36px;height:44px;object-fit:cover;border-radius:7px;" />
+            <div style="flex:1;min-width:0;"><div style="font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Футболка «Тетяна Жила»</div><div style="font-size:11.5px;color:#c4b5fd;font-weight:700;">595 грн</div></div>
+            <button class="icon-btn" style="height:28px;padding:0 10px;background:#5929A7;border:none;" onclick="quickAddRec(5)">+</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:9px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);border-radius:12px;padding:7px 9px;">
+            <img src="assets/tshirt_black.webp" alt="" style="width:36px;height:44px;object-fit:cover;border-radius:7px;" />
+            <div style="flex:1;min-width:0;"><div style="font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Футболка «Страхи»</div><div style="font-size:11.5px;color:#c4b5fd;font-weight:700;">731 грн</div></div>
+            <button class="icon-btn" style="height:28px;padding:0 10px;background:#5929A7;border:none;" onclick="quickAddRec(2)">+</button>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:16px;margin-bottom:12px;">
+        <span>Разом:</span><span id="cartTotal">0 грн</span>
+      </div>
+      <button class="btn-primary" style="width:100%;" id="checkoutBtn" onclick="handleCheckout()">Оформити замовлення</button>
+    </div>
+  </aside>
+
+  <script>
+    const products = [
+      { id: 1, title: 'Худі «Страхи»', creator: 'Страхи', cat: 'Худі', price: 1530, oldPrice: 1800, rating: 5.0, reviews: 2, sizes: ['S','M','L','XL','2XL'],
+        desc: 'Худі з логотипом гурту «Страхи» — вільний унісекс-крій із капюшоном і кишенею-кенгуру. Глітч-принт на грудях із білими та червоними акцентами.',
+        colors: [{ name: 'Чорний', hex: '#111', img: 'assets/hoodie_black.webp' }, { name: 'Білий', hex: '#f4f4f5', img: 'assets/hoodie_white.jpg' }] },
+      { id: 2, title: 'Футболка «Страхи»', creator: 'Страхи', cat: 'Футболки', price: 731, oldPrice: 860, rating: 4.8, reviews: 5, sizes: ['S','M','L','XL','2XL','3XL'],
+        desc: 'Базова футболка з логотипом гурту «Страхи» у вільному крої оверсайз. Принт у стилі глітч із розірваними краями та червоно-білими акцентами.',
+        colors: [{ name: 'Чорний', hex: '#111', img: 'assets/tshirt_black.webp' }, { name: 'Білий', hex: '#f4f4f5', img: 'assets/tshirt_white.jpg' }] },
+      { id: 3, title: 'Футболка «Барви розуму»', creator: 'Страхи', cat: 'Футболки', price: 884, oldPrice: 1040, rating: 4.5, reviews: 4, sizes: ['S','M','L','XL','2XL','3XL'],
+        desc: 'Чорна бавовняна футболка з двостороннім принтом: спереду атмосферний арт «Барви розуму», на спині — великий фірмовий логотип гурту.',
+        colors: [{ name: 'Чорний', hex: '#111', img: 'assets/barvy.webp' }] },
+      { id: 4, title: 'Худі «Тетяна Жила»', creator: 'Тетяна Жила', cat: 'Худі', badge: 'new', price: 1760, oldPrice: null, rating: 0.0, reviews: 0, sizes: ['S','M','L','XL','2XL'],
+        desc: 'Тепле худі з авторським дизайном Тетяни Жили. Доступне у чорному та білому кольорах, виготовляється індивідуально під замовлення.',
+        colors: [{ name: 'Чорний', hex: '#111', img: 'assets/hoodie_black.webp' }, { name: 'Білий', hex: '#f4f4f5', img: 'assets/hoodie_white.jpg' }] },
+      { id: 5, title: 'Футболка «Тетяна Жила»', creator: 'Тетяна Жила', cat: 'Футболки', badge: 'hot', price: 595, oldPrice: 700, rating: 4.9, reviews: 7, sizes: ['S','M','L','XL','2XL'],
+        desc: 'Легка бавовняна футболка з фірмовим принтом Тетяни Жили у двох базових кольорах — чорному та білому.',
+        colors: [{ name: 'Білий', hex: '#f4f4f5', img: 'assets/tshirt_white.jpg' }, { name: 'Чорний', hex: '#111', img: 'assets/tshirt_black.webp' }] },
+      { id: 6, title: 'Футболка «Алкоголізм»', creator: 'Морська хвороба', cat: 'Футболки', price: 799, oldPrice: 940, rating: 3.5, reviews: 2, sizes: ['S','M','L','XL','2XL'],
+        desc: 'Офіційний мерч гурту «Морська хвороба» — пряма бавовняна футболка зі стійким ДТФ-принтом.',
+        colors: [{ name: 'Чорний', hex: '#111', img: 'assets/tshirt_black.webp' }] },
+      { id: 7, title: 'Худі «Несучасний»', creator: 'Несучасний', cat: 'Худі', badge: 'hot', price: 1650, oldPrice: null, rating: 5.0, reviews: 9, sizes: ['S','M','L','XL','2XL'],
+        desc: 'Щільне худі від гурту «Несучасний» — лідер продажів платформи. Зручний крій для щоденних образів.',
+        colors: [{ name: 'Чорний', hex: '#111', img: 'assets/hoodie_black.webp' }] },
+      { id: 8, title: 'Футболка «ENNDYOFF»', creator: 'ENNDYOFF', cat: 'Футболки', badge: 'new', price: 950, oldPrice: null, rating: 4.7, reviews: 3, sizes: ['S','M','L','XL','2XL','3XL'],
+        desc: 'Фірмова футболка ENNDYOFF у чорному та білому кольорах. Повна розмірна сітка S–3XL.',
+        colors: [{ name: 'Чорний', hex: '#111', img: 'assets/tshirt_black.webp' }, { name: 'Білий', hex: '#f4f4f5', img: 'assets/tshirt_white.jpg' }] }
+    ];
+
+    let activeCat = 'all', activeCreator = 'all', activeRole = 'all', activeSort = 'featured', searchQ = '', onlyFav = false;
+    let filterColor = 'all', filterSize = 'all', filterStatus = 'all', filterMaxPrice = 2000;
+    window.selectCat = (val, label, btn) => {
+      activeCat = val;
+      onlyFav = false;
+      document.getElementById('catLabel').textContent = label;
+      document.querySelectorAll('#catMenu .sort-opt').forEach(o => o.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.cat === val));
+      document.getElementById('catWrap').classList.remove('open');
+      renderGrid();
+    };
+    window.selectSort = (val, label, btn) => {
+      activeSort = val;
+      document.getElementById('sortLabel').textContent = label;
+      document.querySelectorAll('#sortMenu .sort-opt').forEach(o => o.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('sortWrap').classList.remove('open');
+      renderGrid();
+    };
+    document.addEventListener('click', () => {
+      const sw = document.getElementById('sortWrap'); if (sw) sw.classList.remove('open');
+      const cw = document.getElementById('catWrap'); if (cw) cw.classList.remove('open');
+    });
+    window.toggleFilterPanel = () => {
+      document.getElementById('filterPanel').classList.toggle('open');
+      document.getElementById('filterToggleBtn').classList.toggle('open');
+    };
+    window.updateFilterBadge = () => {
+      const count = (filterColor !== 'all' ? 1 : 0) + (filterSize !== 'all' ? 1 : 0) + (filterStatus !== 'all' ? 1 : 0) + (filterMaxPrice < 2000 ? 1 : 0);
+      const b = document.getElementById('filterBadge');
+      if (b) { b.textContent = count; b.classList.toggle('show', count > 0); }
+    };
+    window.setExtraFilter = (type, val, btn) => {
+      if (type === 'color') filterColor = val;
+      if (type === 'size') filterSize = val;
+      if (type === 'status') filterStatus = val;
+      btn.parentElement.querySelectorAll('.fp-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      updateFilterBadge();
+      renderGrid();
+    };
+    window.resetExtraFilters = () => {
+      filterColor = 'all'; filterSize = 'all'; filterStatus = 'all'; filterMaxPrice = 2000;
+      document.getElementById('fpPriceRange').value = 2000;
+      document.getElementById('fpPriceVal').textContent = '2000 грн';
+      document.querySelectorAll('#filterPanel .fp-pills').forEach(g => {
+        g.querySelectorAll('.fp-pill').forEach((p, i) => p.classList.toggle('active', i === 0));
+      });
+      updateFilterBadge();
+      renderGrid();
+    };
+    const creatorRoles = {
+      'Страхи': 'musician',
+      'Морська хвороба': 'musician',
+      'ENNDYOFF': 'musician',
+      'Тетяна Жила': 'creator',
+      'Несучасний': 'creator'
+    };
+    window.scrollTrack = (id, delta) => {
+      const el = document.getElementById(id);
+      if (el) el.scrollBy({ left: delta, behavior: 'smooth' });
+    };
+    window.jumpTrack = (id, ratio) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const max = el.scrollWidth - el.clientWidth;
+      el.scrollTo({ left: max * ratio, behavior: 'smooth' });
+    };
+    function bindCarouselDots(trackId, dotsId) {
+      const track = document.getElementById(trackId);
+      const dots = document.querySelectorAll(`#${dotsId} .c-indicator`);
+      if (!track || !dots.length) return;
+      const update = () => {
+        const max = track.scrollWidth - track.clientWidth;
+        const ratio = max > 0 ? Math.min(1, Math.max(0, track.scrollLeft / max)) : 0;
+        const activeIdx = Math.round(ratio * (dots.length - 1));
+        dots.forEach((d, i) => d.classList.toggle('active', i === activeIdx));
+      };
+      track.addEventListener('scroll', update, { passive: true });
+      update();
+    }
+    bindCarouselDots('creatorsTrack', 'creatorsDots');
+    bindCarouselDots('collectionsTrack', 'collectionsDots');
+
+    // Auto-playing 5-Slide Banner Carousel with visual timer bar
+    let bannerIdx = 0;
+    const bannerTotal = 5;
+    const BANNER_DURATION = 9000;
+    let bannerTimerId = null;
+
+    function restartBannerTimer() {
+      clearTimeout(bannerTimerId);
+      const fill = document.getElementById('bannerTimerFill');
+      if (fill) {
+        fill.style.transition = 'none';
+        fill.style.transform = 'scaleX(0)';
+        void fill.offsetWidth;
+        fill.style.transition = `transform ${BANNER_DURATION}ms linear`;
+        fill.style.transform = 'scaleX(1)';
+      }
+      bannerTimerId = setTimeout(() => moveBanner(1), BANNER_DURATION);
+    }
+
+    window.goToBanner = (idx) => {
+      bannerIdx = (idx + bannerTotal) % bannerTotal;
+      const slides = document.getElementById('bannerSlides');
+      if (slides) slides.style.transform = `translateX(-${bannerIdx * 100}%)`;
+      document.querySelectorAll('#bannerDots .c-indicator').forEach((d, i) => d.classList.toggle('active', i === bannerIdx));
+      restartBannerTimer();
+    };
+
+    window.moveBanner = (delta) => goToBanner(bannerIdx + delta);
+    goToBanner(0);
+    function updateRoleSlider() {
+      const sw = document.getElementById('roleSwitch');
+      const sl = document.getElementById('roleSlider');
+      const activeBtn = sw && sw.querySelector('.role-btn.active');
+      if (!sl || !activeBtn) return;
+      sl.style.width = activeBtn.offsetWidth + 'px';
+      sl.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+    }
+    window.setRole = (role, scrollToSection) => {
+      activeRole = role;
+      activeCreator = 'all';
+      document.querySelectorAll('.role-btn').forEach(b => b.classList.toggle('active', b.dataset.role === role));
+      updateRoleSlider();
+      document.querySelectorAll('.creator-card').forEach(c => {
+        const cRole = c.dataset.role;
+        const visible = role === 'all' ? true : cRole === role;
+        c.style.display = visible ? '' : 'none';
+        c.classList.toggle('active', role === 'all' && c.dataset.creator === 'all');
+      });
+      const track = document.getElementById('creatorsTrack');
+      if (track) track.scrollTo({ left: 0, behavior: 'smooth' });
+      renderGrid();
+      if (scrollToSection) document.getElementById('creators').scrollIntoView({ behavior: 'smooth' });
+    };
+    window.addEventListener('resize', updateRoleSlider);
+    requestAnimationFrame(updateRoleSlider);
+    let modalProd = null, modalColorIdx = 0, modalSize = 'L';
+    const cart = [];
+    const liked = new Set(JSON.parse(localStorage.getItem('whynot_liked') || '[]'));
+    const initFc = document.getElementById('favCount');
+    const favsSeen = localStorage.getItem('whynot_favs_seen') === '1';
+    if (initFc) { initFc.textContent = liked.size; initFc.classList.toggle('show', liked.size > 0 && !favsSeen); }
+    const profDot = document.querySelector('#profileBtn .corner-dot');
+    if (profDot && localStorage.getItem('whynot_user')) profDot.style.display = 'none';
+
+    function renderGrid() {
+      const grid = document.getElementById('productGrid');
+      const filtered = products.filter(p =>
+        (activeCat === 'all' || (activeCat === 'Знижки' ? Boolean(p.oldPrice) : p.cat === activeCat)) &&
+        (activeCreator === 'all' || p.creator === activeCreator) &&
+        (activeRole === 'all' || creatorRoles[p.creator] === activeRole) &&
+        (filterColor === 'all' || p.colors.some(c => c.name === filterColor)) &&
+        (filterSize === 'all' || p.sizes.includes(filterSize)) &&
+        (filterStatus === 'all' || (filterStatus === 'sale' ? Boolean(p.oldPrice) : p.badge === filterStatus)) &&
+        (p.price <= filterMaxPrice) &&
+        (!onlyFav || liked.has(p.id)) &&
+        (p.title.toLowerCase().includes(searchQ) || p.creator.toLowerCase().includes(searchQ))
+      );
+      if (activeSort === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+      else if (activeSort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+      else if (activeSort === 'rating') filtered.sort((a, b) => b.rating - a.rating || b.reviews - a.reviews);
+      grid.innerHTML = filtered.length ? filtered.map(p => {
+        const hotIcon = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1.2 4.2-3 6.5-3 11a5.5 5.5 0 0 0 11 0c0-3-1.6-5.5-3.2-7.4.3 2.4-.9 3.9-2.4 4.4 1.3-3 .5-6.2-2.4-8z"></path></svg>';
+        const badges = [];
+        if (p.badge === 'new') badges.push('<span class="p-badge p-badge-new">New</span>');
+        if (p.badge === 'hot') badges.push(`<span class="p-badge p-badge-hot">${hotIcon}Hot</span>`);
+        if (p.oldPrice) badges.push('<span class="p-badge">-15%</span>');
+        const badgeHtml = badges.length ? `<div class="p-badges">${badges.join('')}</div>` : '';
+        return `
+        <article class="p-card glass">
+          <div class="p-img-wrap" onclick="openProduct(${p.id})">
+            ${badgeHtml}
+            <span class="p-pre">Передзамовлення</span>
+            <button class="p-fav ${liked.has(p.id) ? 'liked' : ''}" onclick="event.stopPropagation();toggleFav(${p.id})">${liked.has(p.id) ? '♥' : '♡'}</button>
+            <img id="img-${p.id}" src="${p.colors[0].img}" alt="${p.title}" />
+          </div>
+          <div class="p-meta">
+            <span>${p.creator}</span>
+            <div class="colors">${p.colors.map((c,i)=>`<span class="c-dot ${i===0?'active':''}" style="background:${c.hex}" title="${c.name}" onclick="switchColor(${p.id},${i},this)"></span>`).join('')}</div>
+          </div>
+          <div class="p-title" onclick="openProduct(${p.id})">${p.title}</div>
+          <div class="p-rating">
+            <span class="star ${p.reviews ? '' : 'empty'}">${p.reviews ? '★' : '☆'}</span>
+            <b>${p.rating.toFixed(1)}</b>
+            <span>(${p.reviews})</span>
+          </div>
+          <div class="p-price"><span class="new">${p.price} грн</span>${p.oldPrice ? `<span class="old">${p.oldPrice} грн</span>` : ''}</div>
+          <button class="p-buy" onclick="openProduct(${p.id})">Купити</button>
+        </article>
+      `;
+      }).join('') : '<p style="grid-column:1/-1;color:var(--muted);padding:24px 0;">Товарів за цим фільтром поки немає.</p>';
+    }
+
+    window.openProduct = (id) => {
+      window.location.href = `product.html?id=${id}`;
+    };
+    function updateModalMedia() {
+      const c = modalProd.colors[modalColorIdx];
+      document.getElementById('mImg').src = c.img;
+      document.getElementById('mColorName').textContent = c.name;
+      document.getElementById('mColors').innerHTML = modalProd.colors.map((col, i) => `<span class="c-dot ${i===modalColorIdx?'active':''}" style="background:${col.hex};width:24px;height:24px;" onclick="modalColorIdx=${i};updateModalMedia()"></span>`).join('');
+      document.getElementById('mThumbs').innerHTML = modalProd.colors.map((col, i) => `<img class="thumb ${i===modalColorIdx?'active':''}" src="${col.img}" onclick="modalColorIdx=${i};updateModalMedia()" />`).join('');
+    }
+    window.selectSize = (s, el) => { modalSize = s; el.parentElement.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('active')); el.classList.add('active'); };
+
+    function openCart() { document.getElementById('backdrop').classList.add('open'); document.getElementById('cartDrawer').classList.add('open'); document.documentElement.style.overflow = 'hidden'; document.body.style.overflow = 'hidden'; }
+    window.loginUser = (forcedEmail) => {
+      const email = forcedEmail || document.getElementById('authEmail').value.trim() || 'user@why-not.com.ua';
+      const name = email.split('@')[0];
+      const prettyName = name.charAt(0).toUpperCase() + name.slice(1);
+      localStorage.setItem('whynot_user', JSON.stringify({ email, name: prettyName }));
+      window.location.href = 'profile.html';
+    };
+    window.openAuth = () => {
+      if (localStorage.getItem('whynot_user')) { window.location.href = 'profile.html'; return; }
+      document.getElementById('backdrop').classList.add('open');
+      document.getElementById('authModal').classList.add('open');
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+    };
+    window.closeAll = () => {
+      document.getElementById('backdrop').classList.remove('open');
+      document.getElementById('productModal').classList.remove('open');
+      document.getElementById('cartDrawer').classList.remove('open');
+      document.getElementById('authModal').classList.remove('open');
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+    };
+    window.switchColor = (id, idx, el) => { const p = products.find(x => x.id === id); document.getElementById('img-'+id).src = p.colors[idx].img; el.parentElement.querySelectorAll('.c-dot').forEach(d=>d.classList.remove('active')); el.classList.add('active'); };
+    window.toggleFav = (id) => {
+      const adding = !liked.has(id);
+      adding ? liked.add(id) : liked.delete(id);
+      localStorage.setItem('whynot_liked', JSON.stringify([...liked]));
+      if (adding) localStorage.removeItem('whynot_favs_seen');
+      const fc = document.getElementById('favCount');
+      fc.textContent = liked.size;
+      fc.classList.toggle('show', liked.size > 0 && localStorage.getItem('whynot_favs_seen') !== '1');
+      renderGrid();
+    };
+    window.claimGiftSticker = () => {
+      if (!cart.some(item => item.isGift)) {
+        cart.unshift({
+          id: 999,
+          title: '🎁 Стікерпак Why Not?',
+          chosenColor: 'Подарунок за реєстрацію',
+          chosenSize: 'А5',
+          chosenImg: 'assets/logo.png',
+          price: 0,
+          isGift: true
+        });
+      }
+      document.getElementById('regNudge').classList.remove('show');
+      renderCart();
+      openCart();
+    };
+    window.quickAddRec = (id) => {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      cart.push({ ...p, chosenColor: p.colors[0].name, chosenSize: 'L', chosenImg: p.colors[0].img });
+      renderCart();
+    };
+    window.handleCheckout = () => {
+      const paidSum = cart.reduce((s, p) => s + p.price, 0);
+      if (!cart.length || paidSum < 400) return;
+      const f = document.getElementById('checkoutForm');
+      if (f.style.display === 'none') { f.style.display = 'block'; document.getElementById('checkoutBtn').textContent = 'Підтвердити замовлення'; }
+      else { alert('Дякуємо! Замовлення оформлено (MVP).'); cart.length = 0; f.style.display = 'none'; document.getElementById('checkoutBtn').textContent = 'Оформити замовлення'; renderCart(); closeAll(); }
+    };
+    function renderCart() {
+      const cc = document.getElementById('cartCount');
+      cc.textContent = cart.length;
+      cc.classList.toggle('show', cart.length > 0);
+      document.getElementById('cartItems').innerHTML = cart.length ? cart.map((p, i) => `
+        <div class="cart-item" style="${p.isGift ? 'border-color:rgba(34,197,94,0.45);background:rgba(34,197,94,0.08);' : ''}">
+          <img src="${p.chosenImg}" alt="" />
+          <div style="flex:1;"><div style="font-weight:700;font-size:13px;">${p.title}</div><div style="font-size:11px;color:var(--muted);">${p.chosenColor} · ${p.chosenSize}</div><div style="font-size:12px;color:${p.isGift ? '#4ade80' : '#c4b5fd'};font-weight:700;">${p.isGift ? '0 грн · Подарунок' : p.price + ' грн'}</div></div>
+          <button class="icon-btn" style="height:28px;padding:0 8px;" onclick="cart.splice(${i},1);renderCart()">✕</button>
+        </div>
+      `).join('') : '<p style="color:var(--muted);font-size:13px;">Кошик порожній — оберіть товар із каталогу.</p>';
+      const total = cart.reduce((s, p) => s + p.price, 0);
+      document.getElementById('cartTotal').textContent = total + ' грн';
+      const gate = document.getElementById('cartGiftGate');
+      const btn = document.getElementById('checkoutBtn');
+      const needMore = cart.length > 0 && total < 400;
+      if (gate) {
+        gate.style.display = needMore ? 'block' : 'none';
+        if (needMore) gate.innerHTML = `⏳ Додайте ще товарів на <b>${400 - total} грн</b>, щоб забрати подарунок та оформити замовлення.`;
+      }
+      if (btn) {
+        btn.disabled = needMore || !cart.length;
+        btn.style.opacity = (needMore || !cart.length) ? '0.45' : '1';
+        btn.style.cursor = (needMore || !cart.length) ? 'not-allowed' : 'pointer';
+      }
+    }
+
+    document.querySelectorAll('.chip').forEach(b => b.onclick = () => { document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active')); b.classList.add('active'); activeCat = b.dataset.cat; onlyFav = false; renderGrid(); });
+    window.selectCollection = (creatorName) => {
+      activeCreator = creatorName;
+      activeRole = 'all';
+      onlyFav = false;
+      document.querySelectorAll('.creator-card').forEach(c => c.classList.toggle('active', c.dataset.creator === creatorName));
+      renderGrid();
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+    };
+    let artistToastTimer = null;
+    document.querySelectorAll('.creator-card').forEach(b => b.onclick = () => {
+      document.querySelectorAll('.creator-card').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      const name = b.querySelector('.creator-name')?.textContent?.trim() || b.dataset.creator;
+      const toast = document.getElementById('artistToast');
+      if (toast) {
+        toast.textContent = `Вас перекидає на сторінку детального перегляду: «${name}» →`;
+        toast.classList.add('show');
+        clearTimeout(artistToastTimer);
+        artistToastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+      }
+      activeCreator = b.dataset.creator;
+      onlyFav = false;
+      renderGrid();
+    });
+    const searchEl = document.getElementById('searchInput');
+    const suggestEl = document.getElementById('searchSuggest');
+    function updateSuggestions(q) {
+      if (!q.trim()) { suggestEl.classList.remove('open'); return; }
+      const hits = products.filter(p => p.title.toLowerCase().includes(q) || p.creator.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)).slice(0, 5);
+      suggestEl.innerHTML = hits.length ? hits.map(p => `
+        <a class="ss-item" href="product.html?id=${p.id}">
+          <img src="${p.colors[0].img}" alt="${p.title}" />
+          <div><div class="ss-title">${p.title}</div><div class="ss-sub">${p.creator} · ${p.cat}</div></div>
+          <span class="ss-price">${p.price} грн</span>
+        </a>
+      `).join('') : '<div style="padding:10px 12px;font-size:12.5px;color:var(--muted);">Нічого не знайдено за цим запитом</div>';
+      suggestEl.classList.add('open');
+    }
+    searchEl.oninput = e => { searchQ = e.target.value.toLowerCase(); updateSuggestions(searchQ); renderGrid(); };
+    searchEl.onfocus = e => { if (e.target.value.trim()) updateSuggestions(e.target.value.toLowerCase()); };
+    document.addEventListener('click', () => { if (suggestEl) suggestEl.classList.remove('open'); });
+    document.getElementById('favBtn').onclick = () => { window.location.href = 'favorites.html'; };
+    document.getElementById('profileBtn').onclick = openAuth;
+    document.getElementById('cartBtn').onclick = openCart;
+    document.getElementById('backdrop').onclick = closeAll;
+
+    // Generate Mark 3 SDF Squircle Displacement Map (bevel: 34, power: 2.4)
+    (function initMark3Header() {
+      const size = 210, radius = 48, bevel = 34, power = 2.4;
+      const canvas = document.createElement('canvas');
+      canvas.width = size; canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const img = ctx.createImageData(size, size);
+      const data = img.data, half = size / 2, innerHalf = half - radius;
+      for (let y = 0; y < size; y++) {
+        for (let x = 0; x < size; x++) {
+          const px = x - half + 0.5, py = y - half + 0.5;
+          const qx = Math.abs(px) - innerHalf, qy = Math.abs(py) - innerHalf;
+          const ox = Math.max(qx, 0), oy = Math.max(qy, 0);
+          const sdf = Math.hypot(ox, oy) + Math.min(Math.max(qx, qy), 0) - radius;
+          let nx = 0, ny = 0, strength = 0;
+          if (sdf <= 0 && sdf >= -bevel) {
+            const t = 1 - (-sdf / bevel);
+            const outerFade = Math.min(1, -sdf / 3);
+            strength = Math.pow(t, power) * outerFade;
+            if (qx > 0 && qy > 0) { const len = Math.hypot(ox, oy) || 1; nx = (ox / len) * Math.sign(px); ny = (oy / len) * Math.sign(py); }
+            else if (qx > qy) { nx = Math.sign(px); } else { ny = Math.sign(py); }
+          }
+          const idx = (y * size + x) * 4;
+          data[idx] = Math.round(128 + nx * strength * 127);
+          data[idx + 1] = Math.round(128 + ny * strength * 127);
+          data[idx + 2] = 128; data[idx + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      document.getElementById('map-crystal').setAttribute('href', canvas.toDataURL('image/png'));
+    })();
+
+    renderGrid();
+    renderCart();
+    setTimeout(() => { const rn = document.getElementById('regNudge'); if (rn) rn.classList.add('show'); }, 2200);
+
+    // Smooth hide header on scroll down, show on scroll up
+    const siteHeader = document.querySelector('header');
+    let lastScrollY = window.scrollY;
+    window.addEventListener('scroll', () => {
+      const currentY = window.scrollY;
+      const menuOpen = document.getElementById('profileMenu').classList.contains('open');
+      if (currentY <= 80 || menuOpen) {
+        siteHeader.classList.remove('nav-hidden');
+      } else if (currentY > lastScrollY + 6) {
+        siteHeader.classList.add('nav-hidden');
+      } else if (currentY < lastScrollY - 6) {
+        siteHeader.classList.remove('nav-hidden');
+      }
+      lastScrollY = currentY;
+      const topBtn = document.getElementById('scrollTopBtn');
+      if (topBtn) topBtn.classList.toggle('show', currentY > 360);
+    }, { passive: true });
+  </script>
+</body>
+</html>
