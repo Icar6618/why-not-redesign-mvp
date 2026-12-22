@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Усі новини — Why Not?</title>
+  <title>Новини — Why Not? Media</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -16,7 +16,7 @@
       color: var(--text);
       min-height: 100vh;
     }
-    .container { max-width: 1200px; margin: 0 auto; padding: 24px 24px 72px; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 24px 24px 72px; }
     .glass {
       background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.025) 55%, rgba(255,255,255,0.05) 100%);
       backdrop-filter: blur(16px) saturate(165%);
@@ -24,7 +24,7 @@
       border: 1px solid rgba(255,255,255,0.14);
       box-shadow: 0 18px 44px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.2);
     }
-    .top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; gap: 12px; flex-wrap: wrap; }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; gap: 14px; flex-wrap: wrap; }
     .icon-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       height: 42px; padding: 0 16px; border-radius: 999px;
@@ -33,24 +33,84 @@
       transition: background .18s;
     }
     .icon-btn:hover { background: rgba(89,41,167,0.75); }
-    h1 { font-size: clamp(1.9rem, 3.2vw, 2.5rem); font-weight: 900; letter-spacing: -0.025em; margin-bottom: 6px; }
-    .sub { font-size: 14px; color: var(--muted); margin-bottom: 22px; }
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .news-search {
+      display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 14px;
+      border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15);
+      width: 280px; max-width: 100%;
+    }
+    .news-search input { background: transparent; border: none; outline: none; color: #fff; font-size: 13.5px; width: 100%; }
+    .news-search input::placeholder { color: rgba(255,255,255,0.45); }
+
+    .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+    h1 { font-size: clamp(2rem, 3.5vw, 2.7rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1.05; }
+    .sub { font-size: 14px; color: var(--muted); margin-top: 6px; }
+
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
     .chip {
       height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14);
       background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.85); font-size: 13px; font-weight: 700; cursor: pointer;
+      transition: all .18s;
     }
     .chip.active { background: linear-gradient(135deg, #5929A7, #3B1577); border-color: #7B4FC9; color: #fff; }
-    .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .news-card { border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: transform .25s ease, box-shadow .25s ease; }
-    .news-card:hover { transform: translateY(-8px); box-shadow: 0 24px 52px rgba(0,0,0,0.55), 0 0 32px rgba(89,41,167,0.45); }
+
+    /* Featured Main Story */
+    .lead-story {
+      display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 0;
+      border-radius: 28px; overflow: hidden; margin-bottom: 28px; cursor: pointer;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .lead-story:hover { transform: translateY(-4px); box-shadow: 0 26px 60px rgba(89,41,167,0.38); }
+    .lead-img { width: 100%; height: 100%; min-height: 320px; object-fit: cover; display: block; }
+    .lead-content { padding: 28px 30px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+    .lead-kicker {
+      display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+      padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      background: linear-gradient(135deg, #5929A7, #3B1577); color: #fff;
+    }
+    .lead-meta { font-size: 12.5px; color: var(--muted); font-weight: 600; display: flex; gap: 12px; }
+    .lead-content h2 { font-size: 24px; font-weight: 900; line-height: 1.2; letter-spacing: -0.02em; }
+    .lead-content p { font-size: 14px; color: rgba(255,255,255,0.78); line-height: 1.55; }
+    .lead-cta {
+      align-self: flex-start; margin-top: 6px; padding: 11px 20px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08);
+      color: #fff; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Editorial Layout: Main Feed + Right Sidebar */
+    .editorial-layout { display: grid; grid-template-columns: 1fr 330px; gap: 26px; align-items: start; }
+    .news-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .news-card { border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: transform .25s ease, box-shadow .25s ease; }
+    .news-card:hover { transform: translateY(-6px); box-shadow: 0 22px 48px rgba(0,0,0,0.55), 0 0 28px rgba(89,41,167,0.4); }
     .news-cover { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; background: #1B0044; }
-    .news-body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .news-meta { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 700; }
+    .news-body { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .news-meta { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 700; }
     .news-date { color: var(--accent-bright); }
     .news-tag { padding: 3px 9px; border-radius: 999px; background: rgba(89,41,167,0.3); color: #e9d5ff; }
-    .news-body h3 { font-size: 17px; font-weight: 800; line-height: 1.3; }
-    .news-body p { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+    .news-body h3 { font-size: 16.5px; font-weight: 800; line-height: 1.3; }
+    .news-body p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .news-foot { margin-top: auto; padding-top: 8px; font-size: 11.5px; color: rgba(255,255,255,0.48); display: flex; justify-content: space-between; }
+
+    /* Sidebar Widgets */
+    .sidebar { display: flex; flex-direction: column; gap: 18px; }
+    .side-box { border-radius: 24px; padding: 20px; }
+    .side-box h3 { font-size: 15px; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .pop-item {
+      display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+      cursor: pointer; transition: opacity .15s;
+    }
+    .pop-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .pop-item:hover { opacity: 0.85; }
+    .pop-num { font-size: 18px; font-weight: 900; color: var(--accent-bright); line-height: 1.1; }
+    .pop-title { font-size: 13px; font-weight: 700; line-height: 1.35; }
+    .pop-date { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    .cal-row { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .cal-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .cal-date { min-width: 48px; text-align: center; padding: 6px; border-radius: 12px; background: rgba(89,41,167,0.28); border: 1px solid rgba(123,79,201,0.45); font-size: 11px; font-weight: 800; line-height: 1.2; }
+    .sub-input { width: 100%; height: 42px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.05); color: #fff; font-size: 13px; outline: none; margin-bottom: 10px; }
+    .sub-btn { width: 100%; height: 42px; border-radius: 12px; border: none; background: linear-gradient(135deg, #5929A7, #3B1577); color: #fff; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+
     .toast {
       position: fixed; top: 24px; left: 50%; transform: translate(-50%, -14px);
       padding: 13px 22px; border-radius: 999px; background: rgba(14,10,22,0.95);
@@ -59,8 +119,11 @@
       transition: opacity .25s ease, transform .25s ease; white-space: nowrap;
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
-    @media (max-width: 960px) { .news-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 600px) { .news-grid { grid-template-columns: 1fr; } }
+
+    @media (max-width: 1024px) {
+      .lead-story, .editorial-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) { .news-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -68,60 +131,122 @@
   <main class="container">
     <div class="top-bar">
       <a href="index.html" class="icon-btn"><span style="font-size:20px;line-height:1;margin-top:-2px;">‹</span> Назад на головну</a>
+      <div class="news-search">
+        <input id="newsSearch" type="text" placeholder="Пошук новин або гуртів..." oninput="renderNews()" />
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.65" y2="16.65"></line></svg>
+      </div>
     </div>
 
-    <h1>Усі новини Why Not?</h1>
-    <div class="sub">Повний архів дропів, концертів, релізів та оновлень платформи</div>
-
-    <div class="filters">
-      <button class="chip active" onclick="filterNews('all', this)">Усі новини</button>
-      <button class="chip" onclick="filterNews('Дропи', this)">Дропи</button>
-      <button class="chip" onclick="filterNews('Релізи', this)">Релізи</button>
-      <button class="chip" onclick="filterNews('Партнерам', this)">Партнерам</button>
+    <div class="page-head">
+      <div>
+        <h1>Why Not? Новини</h1>
+        <div class="sub">Головні дропи, музичні релізи, концерти та оновлення платформи</div>
+      </div>
+      <div class="filters">
+        <button class="chip active" onclick="setCat('all', this)">Усі новини</button>
+        <button class="chip" onclick="setCat('Дропи', this)">Дропи</button>
+        <button class="chip" onclick="setCat('Релізи', this)">Релізи</button>
+        <button class="chip" onclick="setCat('Концерти', this)">Концерти</button>
+        <button class="chip" onclick="setCat('Партнерам', this)">Партнерам</button>
+      </div>
     </div>
 
-    <section class="news-grid" id="allNewsGrid"></section>
+    <!-- Main Featured News -->
+    <article class="lead-story glass" onclick="showToast('Вас перекидає на сторінку детального перегляду новини: «Білий дроп гурту Страхи» →')">
+      <img class="lead-img" src="assets/muzika_desktop.jpg" alt="Головна новина" />
+      <div class="lead-content">
+        <span class="lead-kicker">Головна новина</span>
+        <div class="lead-meta"><span>20.12.2026</span><span>·</span><span>3 хв читання</span><span>·</span><span>👁 1 420</span></div>
+        <h2>Білий дроп гурту «Страхи» та колаборація з MUZIKA вже на сайті</h2>
+        <p>Худі та фірмова футболка «Страхи» тепер доступні одразу у двох кольорах — чорному та білому зі святковою знижкою -15%. Розповідаємо, як створювався дроп і що готуємо далі.</p>
+        <button class="lead-cta">Читати новину →</button>
+      </div>
+    </article>
+
+    <!-- Editorial Grid + Sidebar -->
+    <div class="editorial-layout">
+      <section class="news-grid" id="allNewsGrid"></section>
+
+      <aside class="sidebar">
+        <div class="side-box glass">
+          <h3>🔥 Популярне за тиждень</h3>
+          <div class="pop-item" onclick="showToast('Відкриваємо: «Худі Несучасний — лідер продажів» →')">
+            <div class="pop-num">01</div>
+            <div><div class="pop-title">Худі «Несучасний» — лідер продажів осені з рейтингом 5.0</div><div class="pop-date">28.11.2026 · 👁 2 180</div></div>
+          </div>
+          <div class="pop-item" onclick="showToast('Відкриваємо: «Оновлення цін Тетяни Жили та Морської Хвороби» →')">
+            <div class="pop-num">02</div>
+            <div><div class="pop-title">Оновлення цін та знижки -15% для Тетяни Жили та Морської Хвороби</div><div class="pop-date">18.12.2026 · 👁 1 640</div></div>
+          </div>
+          <div class="pop-item" onclick="showToast('Відкриваємо: «Партнерська програма для нових гуртів» →')">
+            <div class="pop-num">03</div>
+            <div><div class="pop-title">Як запустити власний мерч без вкладень на старті</div><div class="pop-date">12.12.2026 · 👁 1 290</div></div>
+          </div>
+        </div>
+
+        <div class="side-box glass">
+          <h3>📅 Афіша найближчих дропів</h3>
+          <div class="cal-row"><div class="cal-date">27<br/>ГРУ</div><div><div class="pop-title">ENNDYOFF — Winter Drop</div><div class="pop-date">Лімітована серія · 50 шт.</div></div></div>
+          <div class="cal-row"><div class="cal-date">04<br/>СІЧ</div><div><div class="pop-title">ДК Енергетик × Why Not?</div><div class="pop-date">Нова капсула худі та постерів</div></div></div>
+          <div class="cal-row"><div class="cal-date">12<br/>СІЧ</div><div><div class="pop-title">Спільний концерт партнерів у Києві</div><div class="pop-date">Мерч-стенд на локації</div></div></div>
+        </div>
+
+        <div class="side-box glass">
+          <h3>📩 Дайджест дропів</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;line-height:1.45;">Раз на тиждень надсилаємо головні новини та ранній доступ до лімітованого мерчу.</p>
+          <input class="sub-input" id="subEmail" type="email" placeholder="Твоя пошта або @telegram" />
+          <button class="sub-btn" onclick="showToast('Підписку оформлено! Ти дізнаєшся про дропи першим ✓');document.getElementById('subEmail').value='';">Підписатись</button>
+        </div>
+      </aside>
+    </div>
   </main>
 
   <script>
     const allNews = [
-      { date: '20.12.2026', tag: 'Дропи', img: 'assets/muzika_desktop.jpg', title: 'Білий дроп гурту «Страхи» вже на сайті', text: 'Худі та фірмова футболка «Страхи» тепер доступні одразу у двох кольорах — чорному та білому зі знижкою -15%.' },
-      { date: '18.12.2026', tag: 'Дропи', img: 'assets/hoodie_white.jpg', title: 'Оновлення цін для Тетяни Жили та Морської Хвороби', text: 'Святкові знижки -15% на лімітований мерч, футболки, чашки «Хворобчик» та постери А3.' },
-      { date: '12.12.2026', tag: 'Партнерам', img: 'assets/barvy.webp', title: 'Партнерська програма для нових гуртів та творців', text: 'Запускай свій мерч без вкладень: безкоштовна базова сторінка, 1 дизайн та до 10 товарів трьох видів.' },
-      { date: '05.12.2026', tag: 'Релізи', img: 'assets/tshirt_black.webp', title: 'Прем’єра треку «Барви розуму (Live)» від гурту Страхи', text: 'Слухай новий живий запис прямо на сторінці мерчу та підтримай гурт офіційною футболкою з двостороннім принтом.' },
-      { date: '28.11.2026', tag: 'Дропи', img: 'assets/hoodie_black.webp', title: 'Худі «Несучасний» — лідер продажів осені', text: 'Щільне оверсайз-худі зібрало 5.0 зірочок та стало найпопулярнішою позицією сезону серед фанатів.' },
-      { date: '14.11.2026', tag: 'Релізи', img: 'assets/tshirt_white.jpg', title: 'Спецпроєкт MUZIKA × Why Not?: старт колаборації', text: 'Об’єднуємо українську музичну сцену та якісний офіційний мерч із прозорими виплатами авторам.' }
+      { date: '18.12.2026', read: '2 хв', views: '1 640', tag: 'Дропи', img: 'assets/hoodie_white.jpg', title: 'Оновлення цін для Тетяни Жили та Морської Хвороби', text: 'Святкові знижки -15% на лімітований мерч, футболки, чашки «Хворобчик» та постери А3.' },
+      { date: '12.12.2026', read: '4 хв', views: '1 290', tag: 'Партнерам', img: 'assets/barvy.webp', title: 'Партнерська програма для нових гуртів та творців', text: 'Запускай свій мерч без вкладень: безкоштовна базова сторінка, 1 дизайн та до 10 товарів трьох видів.' },
+      { date: '05.12.2026', read: '3 хв', views: '980', tag: 'Релізи', img: 'assets/tshirt_black.webp', title: 'Прем’єра треку «Барви розуму (Live)» від гурту Страхи', text: 'Слухай новий живий запис прямо на сторінці мерчу та підтримай гурт офіційною футболкою з двостороннім принтом.' },
+      { date: '28.11.2026', read: '2 хв', views: '2 180', tag: 'Дропи', img: 'assets/hoodie_black.webp', title: 'Худі «Несучасний» — лідер продажів осені', text: 'Щільне оверсайз-худі зібрало 5.0 зірочок та стало найпопулярнішою позицією сезону серед фанатів.' },
+      { date: '19.11.2026', read: '3 хв', views: '870', tag: 'Концерти', img: 'assets/tshirt_white.jpg', title: 'Зимовий тур українських інді-гуртів: де шукати мерч', text: 'Розповідаємо, на яких концертах у грудні та січні працюватимуть наші мерч-зони та як забрати передзамовлення.' },
+      { date: '14.11.2026', read: '3 хв', views: '1 120', tag: 'Релізи', img: 'assets/muzika_desktop.jpg', title: 'Спецпроєкт MUZIKA × Why Not?: старт колаборації', text: 'Об’єднуємо українську музичну сцену та якісний офіційний мерч із прозорими виплатами авторам.' }
     ];
 
+    let activeCat = 'all';
     let toastTimer = null;
-    function showToast(msg) {
+    window.showToast = (msg) => {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
-    }
+    };
 
-    function renderNews(cat) {
-      const items = cat === 'all' ? allNews : allNews.filter(n => n.tag === cat);
-      document.getElementById('allNewsGrid').innerHTML = items.map(n => `
+    window.setCat = (cat, btn) => {
+      activeCat = cat;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderNews();
+    };
+
+    window.renderNews = () => {
+      const q = (document.getElementById('newsSearch').value || '').toLowerCase();
+      const items = allNews.filter(n =>
+        (activeCat === 'all' || n.tag === activeCat) &&
+        (n.title.toLowerCase().includes(q) || n.text.toLowerCase().includes(q))
+      );
+      document.getElementById('allNewsGrid').innerHTML = items.length ? items.map(n => `
         <article class="news-card glass" onclick="showToast('Вас перекидає на сторінку детального перегляду новини: «${n.title}» →')">
           <img class="news-cover" src="${n.img}" alt="${n.title}" />
           <div class="news-body">
             <div class="news-meta"><span class="news-date">${n.date}</span><span class="news-tag">${n.tag}</span></div>
             <h3>${n.title}</h3>
             <p>${n.text}</p>
+            <div class="news-foot"><span>⏱ ${n.read} читання</span><span>👁 ${n.views}</span></div>
           </div>
         </article>
-      `).join('');
-    }
-
-    window.filterNews = (cat, btn) => {
-      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
-      renderNews(cat);
+      `).join('') : '<p style="grid-column:1/-1;color:var(--muted);padding:24px 0;">Новин за цим запитом поки немає.</p>';
     };
-    renderNews('all');
+    renderNews();
   </script>
 </body>
 </html>
