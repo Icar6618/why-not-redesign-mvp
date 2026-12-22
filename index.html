@@ -991,12 +991,44 @@
       .hero, .modal-grid { grid-template-columns: 1fr; }
       .hero-visual { order: -1; }
       .grid { grid-template-columns: repeat(2, 1fr); }
-      .creators { grid-template-columns: repeat(3, 1fr); }
-      .collections-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
       .trust-grid, .news-grid, footer { grid-template-columns: 1fr; }
       .partner-cta { flex-direction: column; align-items: stretch; }
       .partner-cta .btn-primary { align-self: flex-end; }
+    }
+    @media (max-width: 720px) {
+      .container { padding: 0 14px; }
+      header { padding: 0 14px; top: 10px; margin-top: 10px; }
+      .nav-bar { flex-wrap: wrap; gap: 8px; padding: 10px; border-radius: 18px; }
+      .nav-actions { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 8px; }
+      .search-box { order: 10; flex: 1 0 100%; min-width: 100%; }
+      .brand span { font-size: 15px; }
+      .hero { padding: 24px 0 18px; gap: 20px; }
+      .hero h1 { font-size: 1.75rem; }
+      .hero p { font-size: 14px; margin-bottom: 18px; }
+      .hero-ctas { width: 100%; gap: 10px; }
+      .hero-ctas a { flex: 1; text-align: center; padding: 12px 14px; font-size: 13.5px; }
+      .banner-carousel { margin-top: 14px; border-radius: 20px; }
+      .banner-arrow { width: 32px; height: 32px; font-size: 18px; }
+      .banner-prev { left: 8px; }
+      .banner-next { right: 8px; }
+      .sec-head { flex-direction: column; align-items: flex-start; gap: 10px; margin: 28px 0 12px; }
+      .sec-controls { width: 100%; justify-content: space-between; }
+      .creator-card { flex: 0 0 142px; padding: 8px; border-radius: 18px; }
+      .col-card { flex: 0 0 275px; height: 188px; padding: 16px; border-radius: 20px; }
+      .filters-bar { flex-wrap: wrap; gap: 10px; }
+      .filters, .filter-controls { width: 100%; justify-content: space-between; }
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .p-card { padding: 9px; border-radius: 20px; gap: 7px; }
+      .p-title { font-size: 13.5px; }
+      .p-price .new { font-size: 15.5px; }
+      .p-buy { padding: 9px; font-size: 13px; border-radius: 11px; }
+      .p-pre { font-size: 9.5px; padding: 2px 7px; }
+      .partner-cta { padding: 20px; border-radius: 22px; }
+      footer { padding: 22px 20px; border-radius: 22px; }
+      .cart-drawer { width: calc(100vw - 20px); right: 10px; top: 10px; bottom: 10px; border-radius: 22px; padding: 16px; }
+      .bg-shape { width: 105px !important; opacity: 0.24 !important; }
+      .scroll-top-btn { right: 14px; bottom: 16px; width: 42px; height: 42px; }
     }
   </style>
 </head>

@@ -347,7 +347,26 @@
     .sg-note { margin-top: 12px; font-size: 12px; color: var(--muted); line-height: 1.5; }
     @media (max-width: 760px) { .sg-grid { grid-template-columns: 1fr; } }
 
-    @media (max-width: 900px) { .pdp-grid, .qa-grid { grid-template-columns: 1fr; } .rel-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 900px) {
+      .pdp-grid, .qa-grid { grid-template-columns: 1fr; gap: 26px; }
+      .rel-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 14px 56px; }
+      .gallery-layout { flex-direction: column-reverse; gap: 10px; }
+      .thumbs-vert { flex-direction: row; width: 100%; justify-content: center; gap: 8px; }
+      .thumb { width: 64px; height: 82px; }
+      .pdp-title { font-size: 1.55rem; }
+      .disc-sticker { font-size: 14px; padding: 5px 11px; }
+      .price-new { font-size: 28px; }
+      .price-old { font-size: 21px; }
+      .trust-mini { grid-template-columns: 1fr; }
+      .size-row { gap: 6px; }
+      .size-btn { padding: 10px 0; font-size: 13px; }
+      .cart-drawer { width: calc(100vw - 20px); right: 10px; top: 10px; bottom: 10px; border-radius: 22px; padding: 16px; }
+      .rel-grid { gap: 12px; }
+      .scroll-top-btn { right: 14px; bottom: 16px; width: 42px; height: 42px; }
+    }
   </style>
 </head>
 <body>
