@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Why Not? — Офіційний мерч українських творців (MVP)</title>
+  <title>Why Not? — Офіційний мерч українських творців</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -1132,10 +1132,8 @@
         </div>
       </div>
       <div class="hero-visual glass">
-        <div class="hero-team-slot">
-          <div style="font-size:34px;line-height:1;">📸</div>
-          <div class="hts-title">Команда та люди Why Not?</div>
-          <div class="hts-sub">Місце під живе фото команди проєкту, музикантів та творців</div>
+        <div class="hero-team-slot" style="padding:0;border:none;background:#120624;">
+          <img src="assets/muzika_desktop.jpg" alt="Why Not? × Українська сцена" style="width:100%;height:100%;object-fit:cover;display:block;" />
         </div>
       </div>
     </section>
@@ -1441,9 +1439,8 @@
   <!-- Shared Backdrop -->
   <div class="reg-nudge" id="regNudge" role="dialog" aria-label="Подарунок за реєстрацію">
     <button class="reg-nudge-close" onclick="document.getElementById('regNudge').classList.remove('show')" aria-label="Закрити">✕</button>
-    <div class="reg-media-slot">
-      <div style="font-size:44px;line-height:1;">🦝</div>
-      <div><b style="color:#fff;">Місце під зображення / єнотика</b><br/>PNG або мем-ілюстрація подарунка</div>
+    <div class="reg-media-slot" style="border:1px solid rgba(255,255,255,0.12);height:140px;">
+      <img src="assets/logo.png" alt="Why Not?" style="width:84px;height:84px;border-radius:50%;object-fit:cover;box-shadow:0 12px 30px rgba(89,41,167,0.55);" />
     </div>
     <span class="reg-nudge-badge">Подарунок за вхід · 0 грн</span>
     <h4>Фірмовий стікерпак безкоштовно</h4>
@@ -1883,7 +1880,7 @@
       if (!cart.some(item => item.isGift)) {
         cart.unshift({
           id: 999,
-          title: '🎁 Стікерпак Why Not?',
+          title: 'Стікерпак Why Not?',
           chosenColor: 'Подарунок за реєстрацію',
           chosenSize: 'А5',
           chosenImg: 'assets/logo.png',
@@ -1906,7 +1903,7 @@
       if (!cart.length || paidSum < 400) return;
       const f = document.getElementById('checkoutForm');
       if (f.style.display === 'none') { f.style.display = 'block'; document.getElementById('checkoutBtn').textContent = 'Підтвердити замовлення'; }
-      else { alert('Дякуємо! Замовлення оформлено (MVP).'); cart.length = 0; f.style.display = 'none'; document.getElementById('checkoutBtn').textContent = 'Оформити замовлення'; renderCart(); closeAll(); }
+      else { showToast('Дякуємо! Замовлення успішно оформлено.'); cart.length = 0; f.style.display = 'none'; document.getElementById('checkoutBtn').textContent = 'Оформити замовлення'; renderCart(); closeAll(); }
     };
     function renderCart() {
       const cc = document.getElementById('cartCount');
@@ -1926,7 +1923,7 @@
       const needMore = cart.length > 0 && total < 400;
       if (gate) {
         gate.style.display = needMore ? 'block' : 'none';
-        if (needMore) gate.innerHTML = `⏳ Додайте ще товарів на <b>${400 - total} грн</b>, щоб забрати подарунок та оформити замовлення.`;
+        if (needMore) gate.innerHTML = `Додайте ще товарів на <b>${400 - total} грн</b>, щоб забрати подарунок та оформити замовлення.`;
       }
       if (btn) {
         btn.disabled = needMore || !cart.length;
